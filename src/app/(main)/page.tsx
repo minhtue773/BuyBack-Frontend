@@ -33,7 +33,7 @@ export default async function Home({ searchParams }: PageProps) {
             <InputGroupInput
               type="text"
               placeholder="Nhập IMEI/Serial No"
-              className="border-none pl-3 focus-visible:ring-0"
+              className="border-none pl-3 text-base focus-visible:ring-0"
             />
             <InputGroupButton
               variant="default"
