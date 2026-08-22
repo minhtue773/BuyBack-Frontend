@@ -12,7 +12,7 @@ export default function HeaderDesktop() {
         <Link href={'/'}>
           <div className="font-heading text-xl font-bold text-card-foreground uppercase md:text-3xl">
             <span className="text-red-600">IMEI</span>
-            CHECK
+            <span className="hidden md:block">CHECK</span>
           </div>
         </Link>
         <Nav />
