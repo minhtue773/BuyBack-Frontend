@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Nav from './Nav';
 import { Button } from '@/components/ui/button';
 import { Bell } from 'lucide-react';
+import ButtonProfile from './ButtonProfile';
 
 export default function HeaderDesktop() {
   return (
@@ -19,7 +20,7 @@ export default function HeaderDesktop() {
           <Button size="icon-sm" variant={'ghost'}>
             <Bell className="text-card-foreground" />
           </Button>
-          <Button className="hidden rounded-md md:block">Đăng nhập</Button>
+          <ButtonProfile />
         </div>
       </div>
     </>

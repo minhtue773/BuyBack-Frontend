@@ -9,24 +9,49 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { GravityStarsBackground } from '@/components/animate-ui/components/backgrounds/gravity-stars';
+import { useTransition } from 'react';
+import { registerAction } from '@/actions/auth';
+import { toast } from '@/components/ui/toast';
+import { Spinner } from '@/components/ui/spinner';
 
 const formSchema = z.object({
   name: z.string().max(50, 'Tên phải dưới 50 ký tự'),
   email: z.email(),
-  password: z.string().min(8, 'Password must be at least 8 characters long'),
+  password: z.string().min(6, 'Password must be at least 6 characters long'),
 });
 
 const Register = () => {
+  const [isPending, startTransition] = useTransition();
+
   const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
       email: '',
       password: '',
     },
     resolver: zodResolver(formSchema),
+    mode: 'onTouched',
   });
 
   const onSubmit = (data: z.infer<typeof formSchema>) => {
-    console.log(data);
+    startTransition(async () => {
+      const res = await registerAction(data);
+      console.log(res);
+      if (!res.success) {
+        toast.add({
+          type: 'error',
+          description: res.error || 'Lỗi khi đăng ký tài khoản',
+          timeout: 2000,
+        });
+        return;
+      }
+      toast.add({
+        type: 'success',
+        description: 'Đăng ký thành công!',
+        timeout: 2000,
+      });
+
+      window.location.href = '/';
+    });
   };
 
   return (
@@ -145,8 +170,9 @@ const Register = () => {
                 </Field>
               )}
             />
-            <Button className="mt-4 w-full" type="submit">
+            <Button className="mt-4 w-full" type="submit" disabled={isPending}>
               Đăng ký ngay
+              {isPending ? <Spinner data-icon="inline-start" /> : ''}
             </Button>
           </form>
 

@@ -13,18 +13,6 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'phimimg.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'image.tmdb.org',
-      },
-    ],
-  },
   turbopack: {},
 };
 

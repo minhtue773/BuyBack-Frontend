@@ -2,6 +2,7 @@
 import { SingleSelectCards } from '@/components/common/SingleSelectCards';
 import { CHECK_SERVICES_OPTIONS } from '@/types/services';
 import { InputGroup, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import { ImeiSearchForm } from '@/components/common/ImeiSearchForm';
 
 interface PageProps {
   searchParams: Promise<{ service?: string }>;
@@ -12,9 +13,10 @@ export default async function Home({ searchParams }: PageProps) {
 
   const firstAvailable =
     CHECK_SERVICES_OPTIONS.find((item) => !item.block) || CHECK_SERVICES_OPTIONS[0];
-  const selectedId = params.service || firstAvailable?.id;
   const currentService =
-    CHECK_SERVICES_OPTIONS.find((item) => item.id === selectedId) || firstAvailable;
+    CHECK_SERVICES_OPTIONS.find((item) => item.id.toString() === params.service) || firstAvailable;
+
+  const selectedId = currentService.id.toString();
 
   return (
     <section className="mx-auto max-w-7xl space-y-12 px-6 md:px-8">
@@ -28,21 +30,7 @@ export default async function Home({ searchParams }: PageProps) {
           </p>
         </div>
 
-        <div className="w-full max-w-md space-y-2">
-          <InputGroup className="overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-primary">
-            <InputGroupInput
-              type="text"
-              placeholder="Nhập IMEI/Serial No"
-              className="border-none pl-3 text-base focus-visible:ring-0"
-            />
-            <InputGroupButton
-              variant="default"
-              className="h-9 cursor-pointer rounded-e-md bg-primary px-3 hover:bg-primary/90"
-            >
-              Kiểm tra
-            </InputGroupButton>
-          </InputGroup>
-        </div>
+        <ImeiSearchForm selectedServiceID={currentService?.id} />
       </div>
     </section>
   );

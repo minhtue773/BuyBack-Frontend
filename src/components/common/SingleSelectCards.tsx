@@ -15,7 +15,8 @@ export function SingleSelectCards({ options = [], selectedValue }: SingleSelectC
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const currentSelect = selectedValue || searchParams.get('service') || options[0]?.id;
+  const currentSelect =
+    selectedValue?.toString() || searchParams.get('service') || options[0]?.id.toString();
 
   const handleChange = (val: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -27,19 +28,20 @@ export function SingleSelectCards({ options = [], selectedValue }: SingleSelectC
     <RadioGroup value={currentSelect} onValueChange={handleChange}>
       <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-4">
         {options.map((item) => {
-          const isSelected = currentSelect === item.id;
+          const stringId = item.id.toString();
+          const isSelected = currentSelect === stringId;
           return (
             <div key={item.id} className="relative">
               <RadioGroupItem
                 value={item.id}
-                id={item.id}
+                id={`option-${stringId}`}
                 disabled={item.block}
                 className="sr-only"
               />
 
               <Label
-                htmlFor={item.id}
-                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-md border px-4 py-3.5 text-center font-semibold transition-all ${
+                htmlFor={`option-${stringId}`}
+                className={`relative flex h-full cursor-pointer flex-col items-center justify-center rounded-md border px-4 py-3.5 text-center font-semibold transition-all ${
                   item.block
                     ? 'cursor-not-allowed border-gray-200 bg-gray-100/50 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-600'
                     : isSelected

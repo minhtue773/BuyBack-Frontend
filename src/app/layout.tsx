@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Providers from './providers';
 import NextTopLoader from 'nextjs-toploader';
+import { Toaster } from '@/components/ui/toast';
 
 export const metadata: Metadata = {
   title: 'MTCHECKIMEI',
@@ -49,6 +50,7 @@ export default function RootLayout({
             shadow="0 0 10px #3b82f6,0 0 5px #3b82f6"
           />
           {children}
+          <Toaster />
         </Providers>
       </body>
     </html>
