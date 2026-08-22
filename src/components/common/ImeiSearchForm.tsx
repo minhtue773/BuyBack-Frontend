@@ -129,7 +129,6 @@ export function ImeiSearchForm({ selectedServiceID }: ImeiSearchFormProps) {
         type="file"
         ref={fileInputRef}
         accept="image/*"
-        capture="environment"
         className="hidden"
         onChange={handleImageScan}
       />
