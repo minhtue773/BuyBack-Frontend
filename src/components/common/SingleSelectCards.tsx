@@ -4,19 +4,14 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock } from 'lucide-react';
-import { Option } from '@/types/services';
+import { getListServices } from '@/actions/check-imei';
 
-interface SingleSelectCardsProps {
-  options: Option[];
-  selectedValue?: string;
-}
-
-export function SingleSelectCards({ options = [], selectedValue }: SingleSelectCardsProps) {
+export async function SingleSelectCards() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const currentSelect =
-    selectedValue?.toString() || searchParams.get('service') || options[0]?.id.toString();
+  const services = await getListServices();
+  console.log('services', services);
 
   const handleChange = (val: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -25,9 +20,9 @@ export function SingleSelectCards({ options = [], selectedValue }: SingleSelectC
   };
 
   return (
-    <RadioGroup value={currentSelect} onValueChange={handleChange}>
+    <RadioGroup onValueChange={handleChange}>
       <div className="grid w-full grid-cols-2 gap-4 md:grid-cols-4">
-        {options.map((item) => {
+        {services.map((item) => {
           const stringId = item.id.toString();
           const isSelected = currentSelect === stringId;
           return (

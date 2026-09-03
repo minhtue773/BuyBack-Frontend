@@ -1,16 +1,8 @@
-import {
-  BrowserMultiFormatReader,
-  BarcodeFormat,
-  DecodeHintType,
-  Exception,
-} from '@zxing/library';
+import { BrowserMultiFormatReader, BarcodeFormat, DecodeHintType, Exception } from '@zxing/library';
 
 // 1. Tạo Cấu hình Hints: Chỉ quét mã vạch 1D thường dùng cho IMEI
 const hints = new Map();
-hints.set(DecodeHintType.POSSIBLE_FORMATS, [
-  BarcodeFormat.CODE_128,
-  BarcodeFormat.CODE_39,
-]);
+hints.set(DecodeHintType.POSSIBLE_FORMATS, [BarcodeFormat.CODE_128, BarcodeFormat.CODE_39]);
 
 // Helper kiểm tra chuỗi có đúng chuẩn 15 chữ số IMEI không
 export const isValidImei = (imei: string): boolean => {
@@ -65,27 +57,29 @@ export class ZxingImeiService {
     // Reset reader trước khi bắt đầu stream mới
     this.reader.reset();
 
-    this.reader.decodeFromVideoDevice(
-      undefined, // undefined: Tự động chọn camera mặt sau (nếu có)
-      videoElement,
-      (result, error) => {
-        if (result) {
-          const rawText = result.getText().trim();
+    this.reader
+      .decodeFromVideoDevice(
+        undefined, // undefined: Tự động chọn camera mặt sau (nếu có)
+        videoElement,
+        (result, error) => {
+          if (result) {
+            const rawText = result.getText().trim();
 
-          if (isValidImei(rawText)) {
-            // Khi tìm thấy IMEI hợp lệ, dừng Camera và trả kết quả
-            this.stopCameraScan();
-            onSuccess(rawText);
+            if (isValidImei(rawText)) {
+              // Khi tìm thấy IMEI hợp lệ, dừng Camera và trả kết quả
+              this.stopCameraScan();
+              onSuccess(rawText);
+            }
+          }
+          if (error && !(error instanceof Exception)) {
+            console.error('Lỗi trong quá trình stream video:', error);
           }
         }
-        if (error && !(error instanceof Exception)) {
-          console.error('Lỗi trong quá trình stream video:', error);
-        }
-      }
-    ).catch((err) => {
-      console.error('Không thể truy cập Camera:', err);
-      if (onError) onError(err);
-    });
+      )
+      .catch((err) => {
+        console.error('Không thể truy cập Camera:', err);
+        if (onError) onError(err);
+      });
   }
 
   /**

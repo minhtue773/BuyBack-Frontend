@@ -1,16 +1,19 @@
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 
 export default function Footer() {
   return (
     <>
-      <footer className="w-full border-t py-12 md:py-20">
+      <footer className="w-full border-t py-8">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-2">
-          <Link href={'/'}>
-            <div className="font-heading text-3xl font-bold text-card-foreground uppercase">
-              IMEICHECK
-            </div>
-          </Link>
+          <p className="mx-auto max-w-5xl px-4 text-center text-sm text-muted-foreground italic">
+            IMEICHECK là công cụ tra cứu thông tin điện thoại qua mã IMEI hàng đầu. Giúp bạn dễ dàng
+            kiểm tra nguồn gốc xuất xứ, tình trạng bảo hành, khóa iCloud và mạng SIM chỉ với 1
+            click.
+          </p>
+
+          <p className="text-xs text-muted-foreground">
+            © 2026 - Design by <span className="font-semibold text-red-500">M1nhtue</span>
+          </p>
 
           <div className="flex items-center gap-1">
             <Button variant={'ghost'} size={'icon-lg'}>
@@ -62,16 +65,6 @@ export default function Footer() {
               </svg>
             </Button>
           </div>
-
-          <p className="mx-auto max-w-5xl px-4 text-center text-sm text-muted-foreground italic">
-            IMEICHECK là công cụ tra cứu thông tin điện thoại qua mã IMEI hàng đầu. Giúp bạn dễ dàng
-            kiểm tra nguồn gốc xuất xứ, tình trạng bảo hành, khóa iCloud và mạng SIM chỉ với 1
-            click.
-          </p>
-
-          <p className="text-xs text-muted-foreground">
-            © 2026 - Design by <span className="font-semibold text-red-500">M1nhtue</span>
-          </p>
         </div>
       </footer>
     </>
