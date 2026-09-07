@@ -55,7 +55,7 @@ export default function ListData({ transactions }: { transactions: Transaction[]
   }
   return (
     <ItemGroup className="w-full gap-0 rounded-xl border border-border p-2">
-      {transactions.map((item, index) => {
+      {transactions?.map((item, index) => {
         const typeInfo = TYPE_CONFIG[item.type] || {
           label: 'Chưa rõ',
           className: '',

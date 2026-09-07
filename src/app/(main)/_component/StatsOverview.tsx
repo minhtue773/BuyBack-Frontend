@@ -22,7 +22,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats, totalSpent 
   const statCards = [
     {
       title: 'Tổng đơn hàng',
-      value: formatNumber(stats.total),
+      value: formatNumber(stats?.total),
       icon: ShoppingBag,
       description: 'Tất cả đơn đã tạo',
       iconBg: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
@@ -36,7 +36,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats, totalSpent 
     },
     {
       title: 'Đơn hoàn thành',
-      value: formatNumber(stats.completed),
+      value: formatNumber(stats?.completed),
       icon: CheckCircle2,
       description: 'Đã có kết quả',
       iconBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',

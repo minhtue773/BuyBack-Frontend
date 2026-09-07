@@ -130,7 +130,7 @@ export default function CheckImeiSection({ services }: CheckImeiSectionProps) {
             render={({ field }) => (
               <RadioGroup value={field.value} onValueChange={field.onChange}>
                 <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-4">
-                  {services?.data.map((item) => {
+                  {services?.data?.map((item) => {
                     const stringId = item.id.toString();
                     const isSelected = field.value === stringId;
                     const isDisabled = !item.is_active;

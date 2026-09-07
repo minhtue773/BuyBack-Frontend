@@ -3,5 +3,5 @@ import { FinanceBarChart } from './FinanceBarChart';
 
 export default async function StatsOverviewSection() {
   const financeChart = await getFinanceChart();
-  return <FinanceBarChart data={financeChart.data} />;
+  return <FinanceBarChart data={financeChart?.data} />;
 }
