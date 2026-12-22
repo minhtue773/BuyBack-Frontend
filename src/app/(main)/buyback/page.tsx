@@ -162,32 +162,46 @@ export default function BuyBack() {
   };
   const receiptText = [
     'PHIẾU THU MÁY',
-    `Nhân viên: ${employee}`,
-    `Chi nhánh: ${branch}`,
-    `Tên khách hàng: ${customer.name}`,
-    `SĐT: ${customer.phone}`,
-    `Máy: ${model?.name ?? '—'} ${storage} ${color} ${source === 'international' ? 'mã nước ngoài' : 'chính hãng Việt Nam'}`,
+    '',
+    `Nhân viên: ${employee} · ${branch}`,
+    '',
+    'KHÁCH HÀNG',
+    `Tên: ${customer.name} · SĐT: ${customer.phone}`,
+    '',
+    'THÔNG TIN THIẾT BỊ',
+    `${model?.name ?? '—'} · ${storage} · ${color}`,
+    `Nguồn: ${source === 'international' ? 'Mã nước ngoài' : 'Chính hãng Việt Nam'}`,
     `IMEI: ${customer.imei}`,
+    '',
     `Giá máy 99%: ${number(startingPrice)}`,
-    `Giá thu (${Math.round(rate * 100)}% × ${number(startingPrice)}): ${number(rateAmount)}`,
-    ...deductions.map((item) => `  • ${item.label}: -${number(item.amount)}`),
+    `Giá thu ${Math.round(rate * 100)}%: ${number(rateAmount)}`,
+    '',
+    'TÌNH TRẠNG / KHẤU TRỪ',
+    ...(deductions.length
+      ? deductions.map((item) => `• ${item.label}: -${number(item.amount)}`)
+      : ['• Máy bình thường, chưa ghi nhận khoản trừ']),
     ...(battery && Number(battery) >= batteryUpgradeThreshold
-      ? ['  • Pin từ 90% trở lên: không trừ']
+      ? ['• Pin từ 90% trở lên: không trừ']
       : []),
-    ...(customer.note ? [`Ghi chú: ${customer.note}`] : []),
-    `  • Giá tạm tính: ${number(finalPrice)}`,
+    `• GIÁ TẠM TÍNH: ${number(finalPrice)}`,
+    ...(customer.note ? ['', `Ghi chú: ${customer.note}`] : []),
   ].join('\n');
+
   const telegramCaption = [
-    '<b>🧾 PHIẾU THU ĐỀ NGHỊ THU MÁY</b>',
-    '━━━━━━━━━━━━━━━━━━',
-    '<b>THÔNG TIN THIẾT BỊ</b>',
-    `<b>${escapeTelegramHtml(model?.name ?? 'Chưa chọn máy')}</b> · ${escapeTelegramHtml(storage)} · ${escapeTelegramHtml(color)}`,
-    `Nguồn: ${escapeTelegramHtml(source === 'international' ? 'Mã nước ngoài' : 'Chính hãng Việt Nam')}`,
-    ...(battery ? [`Pin thực tế: ${escapeTelegramHtml(battery)}%`] : []),
+    '<b>PHIẾU THU MÁY</b>',
+    '',
+    `<i>Nhân viên: ${escapeTelegramHtml(employee)} · ${escapeTelegramHtml(branch)}</i>`,
     '',
     '<b>KHÁCH HÀNG</b>',
     `Tên: ${escapeTelegramHtml(customer.name || '—')} · SĐT: ${escapeTelegramHtml(customer.phone || '—')}`,
+    '',
+    '<b>THÔNG TIN THIẾT BỊ</b>',
+    `<b>${escapeTelegramHtml(model?.name ?? 'Chưa chọn máy')}</b> · ${escapeTelegramHtml(storage)} · ${escapeTelegramHtml(color)}`,
+    `Nguồn: ${escapeTelegramHtml(source === 'international' ? 'Mã nước ngoài' : 'Chính hãng Việt Nam')}`,
     `IMEI: ${escapeTelegramHtml(customer.imei || '—')}`,
+    '',
+    `<b>Giá máy 99%:</b> ${number(startingPrice)}`,
+    `<b>Giá thu ${Math.round(rate * 100)}%:</b> ${number(rateAmount)}`,
     '',
     '<b>TÌNH TRẠNG / KHẤU TRỪ</b>',
     ...(deductions.length
@@ -199,12 +213,8 @@ export default function BuyBack() {
       ? ['• Pin từ 90% trở lên: không trừ']
       : []),
     '',
-    `<b>Giá máy 99%:</b> ${number(startingPrice)}`,
-    `<b>Giá thu ${Math.round(rate * 100)}%:</b> ${number(rateAmount)}`,
-    `<b>GIÁ TẠM TÍNH: ${number(finalPrice)}</b>`,
+    `<b>• GIÁ TẠM TÍNH: ${number(finalPrice)}</b>`,
     ...(customer.note ? ['', `<i>Ghi chú: ${escapeTelegramHtml(customer.note)}</i>`] : []),
-    '',
-    `<i>Nhân viên: ${escapeTelegramHtml(employee)} · ${escapeTelegramHtml(branch)}</i>`,
   ].join('\n');
 
   const copyReceipt = async () => {
