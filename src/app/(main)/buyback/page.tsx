@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
   CircleHelp,
+  Copy,
   FileText,
   ImagePlus,
   Laptop,
@@ -17,20 +18,26 @@ import {
   X,
 } from 'lucide-react';
 import {
-  buybackDeductions,
   buybackSeed,
+  batteryDeductions,
+  batteryUpgradeThreshold,
+  conditionOptions,
+  replacementPartDeductions,
+  replacementPartModelIds,
   sourceLabels,
+  sourceRates,
   type BuybackCategory,
 } from '@/lib/buyback-seed';
 
 const categories: { name: BuybackCategory; count: number; icon: typeof Smartphone }[] = [
-  { name: 'iPhone', count: 8, icon: Smartphone },
+  { name: 'iPhone', count: 10, icon: Smartphone },
   { name: 'iPad', count: 3, icon: Tablet },
   { name: 'MacBook', count: 4, icon: Laptop },
   { name: 'Watch', count: 2, icon: Watch },
   { name: 'Máy new', count: 1, icon: Smartphone },
 ];
-const money = (value: number) => new Intl.NumberFormat('vi-VN').format(Math.max(0, value)) + ' ₫';
+const number = (value: number) => new Intl.NumberFormat('vi-VN').format(Math.max(0, value));
+const money = (value: number) => `${number(value)} ₫`;
 
 export default function BuyBack() {
   const [category, setCategory] = useState<BuybackCategory>('iPhone');
@@ -41,26 +48,69 @@ export default function BuyBack() {
   const [source, setSource] = useState<keyof typeof sourceLabels>('local');
   const [battery, setBattery] = useState('');
   const [salePrice, setSalePrice] = useState('');
-  const [condition, setCondition] = useState<Record<string, boolean>>({});
+  const [issues, setIssues] = useState<Record<string, string>>({});
+  const [replacementParts, setReplacementParts] = useState<Record<string, string>>({});
+  const [employee, setEmployee] = useState('Nguyễn Thế Luân');
+  const [branch, setBranch] = useState('Phòng kỹ thuật');
   const [photos, setPhotos] = useState<string[]>([]);
-  const [customer, setCustomer] = useState({ name: '', phone: '', note: '' });
+  const [customer, setCustomer] = useState({ name: '', phone: '', imei: '', note: '' });
   const [preview, setPreview] = useState(false);
+  const [copied, setCopied] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const model = buybackSeed.find((item) => item.id === modelId);
   const models = buybackSeed.filter(
     (item) => item.category === category && item.name.toLowerCase().includes(query.toLowerCase())
   );
-  const startingPrice = Number(salePrice.replace(/\D/g, '')) || model?.basePrice || 0;
-  const deductions = useMemo(() => {
-    const details = buybackDeductions.filter((item) => condition[item.id]);
-    const batteryFee = battery && Number(battery) < 80 ? 500000 : 0;
-    return [
-      ...details.map(({ label, amount }) => ({ label, amount })),
-      ...(batteryFee ? [{ label: `Pin dưới 80% (${battery}%)`, amount: batteryFee }] : []),
-    ];
-  }, [battery, condition]);
+  const modelOptions = model
+    ? (conditionOptions[model.id] ??
+      (['ip17air', 'ip17e'].includes(model.id) ? conditionOptions.ip17 : []))
+    : [];
+  const groups = modelOptions.length
+    ? [
+        modelOptions.slice(0, 7),
+        modelOptions.slice(7, 14),
+        modelOptions.slice(14, 21),
+        modelOptions.slice(21),
+      ]
+    : [];
+  const groupLabels = ['Màn hình', 'Camera sau', 'Sườn / vỏ', 'Camera trước / Face ID'];
+  const priceForColor = model?.priceTable?.[storage]?.[color];
+  const listedPriceForStorage = model?.priceTable?.[storage]
+    ? Math.max(...Object.values(model.priceTable[storage]))
+    : (model?.basePrice ?? 0);
+  const otherCodeDiscount = color === 'Màu khác' ? (model?.otherCodeDiscount?.[storage] ?? 0) : 0;
+  const tablePrice = priceForColor ?? listedPriceForStorage;
+  const startingPrice = model?.priceTable
+    ? tablePrice
+    : Number(salePrice.replace(/\D/g, '')) || model?.basePrice || 0;
+  const rateKey = `${storage}|${color}`;
+  const rate =
+    model?.sourceRateOverrides?.[rateKey]?.[source] ??
+    model?.sourceRates?.[source] ??
+    sourceRates[source];
+  const rateAmount = Math.round(startingPrice * rate);
+  const details = Object.entries(issues).flatMap(([, index]) => {
+    const item = modelOptions[Number(index)];
+    return item ? [{ label: item.label, amount: item.amount }] : [];
+  });
+  const batteryValue = Number(battery);
+  const batteryFee = battery
+    ? (batteryDeductions.find((item) => batteryValue >= item.min && batteryValue <= item.max)
+        ?.amount ?? 0)
+    : 0;
+  const changedParts = Object.values(replacementParts)
+    .map((id) => replacementPartDeductions.find((item) => item.id === id))
+    .filter((item): item is (typeof replacementPartDeductions)[number] => !!item);
+  const deductions = [
+    ...(otherCodeDiscount
+      ? [{ label: 'Màu / mã khác theo bảng giá', amount: otherCodeDiscount }]
+      : []),
+    ...details,
+    ...(batteryFee ? [{ label: `Pin ${battery}%`, amount: batteryFee }] : []),
+    ...changedParts.map((item) => ({ label: item.label, amount: item.amount })),
+  ];
   const finalPrice =
-    Math.round(startingPrice * 0.99) - deductions.reduce((sum, item) => sum + item.amount, 0);
+    Math.floor((rateAmount - deductions.reduce((sum, item) => sum + item.amount, 0)) / 1000) * 1000;
 
   const chooseCategory = (next: BuybackCategory) => {
     setCategory(next);
@@ -68,6 +118,8 @@ export default function BuyBack() {
     setQuery('');
     setStorage('');
     setColor('');
+    setIssues({});
+    setReplacementParts({});
   };
   const chooseModel = (id: string) => {
     const selected = buybackSeed.find((item) => item.id === id);
@@ -75,6 +127,8 @@ export default function BuyBack() {
     setStorage(selected?.storage[0] ?? '');
     setColor(selected?.colors[0] ?? '');
     setSalePrice(String(selected?.basePrice ?? ''));
+    setIssues({});
+    setReplacementParts({});
   };
   const addPhotos = (files: FileList | null) => {
     if (!files) return;
@@ -84,6 +138,32 @@ export default function BuyBack() {
         .slice(0, 6 - current.length)
         .map((file) => URL.createObjectURL(file)),
     ]);
+  };
+  const receiptText = [
+    'PHIẾU THU MÁY',
+    `Nhân viên: ${employee}`,
+    `Chi nhánh: ${branch}`,
+    `Tên khách hàng: ${customer.name}`,
+    `SĐT: ${customer.phone}`,
+    `Máy: ${model?.name ?? '—'} ${storage} ${color} ${source === 'international' ? 'mã nước ngoài' : 'chính hãng Việt Nam'}`,
+    `IMEI: ${customer.imei}`,
+    `Giá máy 99%: ${number(startingPrice)}`,
+    `Giá thu (${Math.round(rate * 100)}% × ${number(startingPrice)}): ${number(rateAmount)}`,
+    ...deductions.map((item) => `  • ${item.label}: -${number(item.amount)}`),
+    ...(battery && Number(battery) >= batteryUpgradeThreshold
+      ? ['  • Pin từ 90% trở lên: không trừ']
+      : []),
+    `  • Giá tạm tính: ${number(finalPrice)}`,
+  ].join('\n');
+
+  const copyReceipt = async () => {
+    try {
+      await navigator.clipboard.writeText(receiptText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -106,7 +186,7 @@ export default function BuyBack() {
           </p>
         </div>
         <div className="hidden rounded-xl bg-slate-50 px-4 py-3 text-right md:block">
-          <p className="text-xs text-slate-500">BẢNG GIÁ DEMO</p>
+          <p className="text-xs text-slate-500">BẢNG GIÁ THU · IPHONE 17</p>
         </div>
       </section>
 
@@ -136,9 +216,8 @@ export default function BuyBack() {
       <div className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
         <CircleHelp className="mt-0.5 shrink-0 text-amber-700" size={17} />
         <p>
-          <span className="font-semibold">Lưu ý về giá:</span> giá seed chỉ để trình diễn luồng thu
-          máy, mức 99% và các khoản khấu trừ chưa phải chính sách vận hành. Hãy đối chiếu bảng giá
-          được duyệt trước khi chốt với khách.
+          <span className="font-semibold">Nguồn dữ liệu:</span> giá iPhone 17 và khấu trừ lấy từ
+          file PKD bạn gửi. Các thiết bị khác vẫn dùng giá demo, cần cập nhật bảng tương ứng.
         </p>
       </div>
 
@@ -173,7 +252,7 @@ export default function BuyBack() {
                   <span>
                     <span className="block text-sm font-semibold">{item.name}</span>
                     <span className="mt-0.5 block text-xs text-slate-500">
-                      Giá seed {money(item.basePrice)}
+                      {item.priceTable ? 'Giá máy 99% từ bảng' : 'Giá seed'} {money(item.basePrice)}
                     </span>
                   </span>
                   {modelId === item.id ? (
@@ -221,7 +300,15 @@ export default function BuyBack() {
                   onClick={() => setSource(key)}
                   className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition ${source === key ? 'border-red-500 bg-red-50 text-red-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
                 >
-                  {sourceLabels[key]}
+                  <span className="block">{sourceLabels[key]}</span>
+                  <span className="mt-1 block text-[11px] opacity-75">
+                    {Math.round(
+                      (model?.sourceRateOverrides?.[rateKey]?.[key] ??
+                        model?.sourceRates?.[key] ??
+                        sourceRates[key]) * 100
+                    )}
+                    % giá máy 99%
+                  </span>
                 </button>
               ))}
             </div>
@@ -229,47 +316,120 @@ export default function BuyBack() {
               <Field
                 label="Pin thực tế (%)"
                 value={battery}
-                onChange={(value) => setBattery(value.replace(/\D/g, '').slice(0, 3))}
+                onChange={(value) => {
+                  const digits = value.replace(/\D/g, '').slice(0, 3);
+                  setBattery(digits ? String(Math.min(100, Number(digits))) : '');
+                }}
                 placeholder="Trống = chưa báo"
                 inputMode="numeric"
               />
-              <Field
-                label="Giá máy mới hiện tại"
-                value={
-                  salePrice
-                    ? new Intl.NumberFormat('vi-VN').format(Number(salePrice.replace(/\D/g, '')))
-                    : ''
-                }
-                onChange={(value) => setSalePrice(value.replace(/\D/g, ''))}
-                placeholder="Nhập giá bán ra"
-                suffix="₫"
-                inputMode="numeric"
-              />
+              {model?.priceTable ? (
+                <Field
+                  label="Giá máy 99% theo bảng"
+                  value={new Intl.NumberFormat('vi-VN').format(startingPrice)}
+                  onChange={() => undefined}
+                  suffix="₫"
+                />
+              ) : (
+                <Field
+                  label="Giá máy 99% hiện tại"
+                  value={
+                    salePrice
+                      ? new Intl.NumberFormat('vi-VN').format(Number(salePrice.replace(/\D/g, '')))
+                      : ''
+                  }
+                  onChange={(value) => setSalePrice(value.replace(/\D/g, ''))}
+                  placeholder="Nhập giá bán ra"
+                  suffix="₫"
+                  inputMode="numeric"
+                />
+              )}
             </div>
             <div className="mt-4 rounded-xl bg-slate-50 p-3">
               <p className="mb-2 text-xs font-semibold text-slate-600">
-                Tình trạng máy{' '}
-                <span className="font-normal text-slate-400">(chọn khoản cần trừ)</span>
+                Tình trạng máy · chọn mức phù hợp
               </p>
-              <div className="space-y-1">
-                {buybackDeductions.map((item) => (
-                  <label
-                    key={item.id}
-                    className="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-2 hover:bg-white"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={!!condition[item.id]}
-                      onChange={(event) =>
-                        setCondition({ ...condition, [item.id]: event.target.checked })
-                      }
-                      className="size-4 accent-red-600"
-                    />
-                    <span className="flex-1 text-sm text-slate-700">{item.label}</span>
-                    <span className="text-xs text-slate-500">-{money(item.amount)}</span>
-                  </label>
-                ))}
+              <div className="grid gap-3 sm:grid-cols-2">
+                {groups.map(
+                  (options, groupIndex) =>
+                    options.length > 0 && (
+                      <label
+                        key={groupLabels[groupIndex]}
+                        className="block text-xs font-semibold text-slate-600"
+                      >
+                        {groupLabels[groupIndex]}
+                        <select
+                          value={issues[String(groupIndex)] ?? ''}
+                          onChange={(event) =>
+                            setIssues({ ...issues, [groupIndex]: event.target.value })
+                          }
+                          className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-normal outline-none focus:border-red-400"
+                        >
+                          <option value="">Bình thường</option>
+                          {options.map((option, index) => {
+                            const globalIndex =
+                              groups
+                                .slice(0, groupIndex)
+                                .reduce((total, group) => total + group.length, 0) + index;
+                            return (
+                              <option key={`${option.label}-${index}`} value={globalIndex}>
+                                {option.label} · -{money(option.amount)}
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </label>
+                    )
+                )}
               </div>
+              {model && replacementPartModelIds.includes(model.id) && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  {[
+                    {
+                      id: 'screen',
+                      label: 'Tình trạng màn đã thay',
+                      options: replacementPartDeductions.slice(0, 3),
+                    },
+                    {
+                      id: 'battery',
+                      label: 'Tình trạng pin đã thay',
+                      options: replacementPartDeductions.slice(3, 5),
+                    },
+                    {
+                      id: 'camera',
+                      label: 'Tình trạng camera đã thay',
+                      options: replacementPartDeductions.slice(5, 7),
+                    },
+                  ].map((group) => (
+                    <label key={group.id} className="block text-xs font-semibold text-slate-600">
+                      {group.label}
+                      <select
+                        value={replacementParts[group.id] ?? ''}
+                        onChange={(event) =>
+                          setReplacementParts({
+                            ...replacementParts,
+                            [group.id]: event.target.value,
+                          })
+                        }
+                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-normal outline-none focus:border-red-400"
+                      >
+                        <option value="">Chưa thay / chưa rõ</option>
+                        {group.options.map((option) => (
+                          <option key={option.id} value={option.id}>
+                            {option.label} · -{money(option.amount)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+              )}
+              {battery && Number(battery) < 90 && (
+                <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                  Pin dưới 90% được trừ theo bảng: 83% trở xuống -3.000.000₫; 84–85% -2.500.000₫;
+                  86–89% -1.000.000₫.
+                </p>
+              )}
             </div>
           </section>
 
@@ -330,18 +490,28 @@ export default function BuyBack() {
               subtitle="Để liên hệ và hoàn tất phiếu thu"
             />
             <div className="mt-4 space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Nhân viên" value={employee} onChange={setEmployee} />
+                <Field label="Chi nhánh" value={branch} onChange={setBranch} />
+              </div>
               <Field
-                label="Họ tên khách hàng"
+                label="Tên khách hàng · bắt buộc"
                 value={customer.name}
                 onChange={(name) => setCustomer({ ...customer, name })}
                 placeholder="Nguyễn Văn A"
               />
               <Field
-                label="Số điện thoại"
+                label="Số điện thoại · bắt buộc"
                 value={customer.phone}
                 onChange={(phone) => setCustomer({ ...customer, phone })}
                 placeholder="09xx xxx xxx"
                 inputMode="tel"
+              />
+              <Field
+                label="IMEI / Serial · bắt buộc"
+                value={customer.imei}
+                onChange={(imei) => setCustomer({ ...customer, imei })}
+                placeholder="Nhập IMEI hoặc serial máy"
               />
               <label className="block text-xs font-semibold text-slate-600">
                 Ghi chú thêm
@@ -370,9 +540,13 @@ export default function BuyBack() {
               )}
             </div>
             <div className="space-y-3 p-5">
-              <PriceRow label="Giá bán ra hiện tại" amount={startingPrice} />
-              <PriceRow label="Tỷ lệ thu dự kiến" value="99%" />
-              <PriceRow label="Giá thu theo tỷ lệ" amount={Math.round(startingPrice * 0.99)} />
+              <PriceRow label="Giá máy tình trạng 99%" amount={startingPrice} />
+              <PriceRow label="Tình trạng giá máy" value="99%" />
+              <PriceRow
+                label={`Tỷ lệ thu · ${sourceLabels[source]}`}
+                value={`${Math.round(rate * 100)}%`}
+              />
+              <PriceRow label="Giá thu theo nguồn máy" amount={rateAmount} />
               {deductions.length > 0 && (
                 <div className="border-t border-dashed border-slate-200 pt-3">
                   <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
@@ -404,10 +578,7 @@ export default function BuyBack() {
               </button>
               <button
                 disabled={!model}
-                onClick={() => {
-                  setPreview(true);
-                  setTimeout(() => window.print(), 250);
-                }}
+                onClick={() => setPreview(true)}
                 className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-600 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Printer size={16} />
@@ -440,6 +611,9 @@ export default function BuyBack() {
                   Phiếu thu máy
                 </h2>
               </div>
+              <span className="mr-2 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                Phiếu mới
+              </span>
               <button
                 aria-label="Đóng xem trước"
                 onClick={() => setPreview(false)}
@@ -455,12 +629,33 @@ export default function BuyBack() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-4 py-5 text-sm">
-              <ReceiptRow label="Khách hàng" value={customer.name || 'Chưa nhập'} />
-              <ReceiptRow label="Điện thoại" value={customer.phone || 'Chưa nhập'} />
+              <ReceiptRow label="Nhân viên" value={employee || '—'} />
+              <ReceiptRow label="Chi nhánh" value={branch || '—'} />
+              <ReceiptRow label="Tên khách hàng" value={customer.name || 'Chưa nhập'} />
+              <ReceiptRow label="Số điện thoại" value={customer.phone || 'Chưa nhập'} />
+              <ReceiptRow label="IMEI / Serial" value={customer.imei || 'Chưa nhập'} />
               <ReceiptRow label="Thiết bị" value={model?.name ?? 'Chưa chọn'} />
               <ReceiptRow label="Dung lượng / màu" value={`${storage || '—'} · ${color || '—'}`} />
               <ReceiptRow label="Nguồn máy" value={sourceLabels[source]} />
               <ReceiptRow label="Pin thực tế" value={battery ? `${battery}%` : 'Chưa báo'} />
+            </div>
+            {(!customer.name || !customer.phone || !customer.imei) && (
+              <div className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                <b>Cần bổ sung trước khi chốt:</b>
+                {!customer.name && ' tên khách hàng;'}
+                {!customer.phone && ' số điện thoại;'}
+                {!customer.imei && ' IMEI / Serial.'}
+              </div>
+            )}
+            <div className="border-t border-slate-200 py-3">
+              <PriceRow label="Giá máy tình trạng 99%" amount={startingPrice} />
+              <PriceRow
+                label={`Giá thu (${Math.round(rate * 100)}% × ${money(startingPrice)})`}
+                amount={rateAmount}
+              />
+              {battery && Number(battery) >= batteryUpgradeThreshold && (
+                <PriceRow label="Pin từ 90% trở lên" value="Không trừ" />
+              )}
             </div>
             <div className="border-t border-slate-200 py-4">
               <p className="mb-2 text-xs font-semibold text-slate-500 uppercase">
@@ -478,6 +673,23 @@ export default function BuyBack() {
               <p className="border-t border-slate-200 py-3 text-sm">
                 <b>Ghi chú:</b> {customer.note}
               </p>
+            )}
+            {photos.length > 0 && (
+              <div className="border-t border-slate-200 py-3">
+                <p className="mb-2 text-xs font-semibold text-slate-500 uppercase">
+                  Ảnh máy đính kèm · {photos.length}
+                </p>
+                <div className="grid grid-cols-6 gap-2">
+                  {photos.map((photo, index) => (
+                    <img
+                      key={photo}
+                      src={photo}
+                      alt={`Ảnh máy ${index + 1}`}
+                      className="aspect-square w-full rounded-lg object-cover"
+                    />
+                  ))}
+                </div>
+              </div>
             )}
             <div className="flex items-center justify-between border-t-2 border-slate-900 pt-4">
               <span className="font-semibold">Giá thu dự kiến</span>
@@ -501,11 +713,32 @@ export default function BuyBack() {
                 Đóng
               </button>
               <button
+                onClick={() => void copyReceipt()}
+                className="flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+                {copied ? 'Đã chép' : 'Chép nội dung'}
+              </button>
+              <button
                 onClick={() => window.print()}
                 className="flex min-h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white"
               >
                 <Printer size={16} />
                 In phiếu
+              </button>
+            </div>
+            <div className="mt-2 flex flex-wrap justify-end gap-2 print:hidden">
+              <button
+                onClick={() =>
+                  window.open(
+                    `https://t.me/share/url?url=&text=${encodeURIComponent(receiptText)}`,
+                    '_blank',
+                    'noopener,noreferrer'
+                  )
+                }
+                className="min-h-10 rounded-xl bg-red-600 px-3 text-xs font-semibold text-white"
+              >
+                Gửi về group Telegram
               </button>
             </div>
           </div>
