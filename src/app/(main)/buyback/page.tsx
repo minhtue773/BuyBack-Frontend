@@ -38,6 +38,8 @@ const categories: { name: BuybackCategory; count: number; icon: typeof Smartphon
 ];
 const number = (value: number) => new Intl.NumberFormat('vi-VN').format(Math.max(0, value));
 const money = (value: number) => `${number(value)} ₫`;
+const escapeTelegramHtml = (value: string) =>
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export default function BuyBack() {
   const [category, setCategory] = useState<BuybackCategory>('iPhone');
@@ -139,6 +141,25 @@ export default function BuyBack() {
     setPhotoFiles((current) => [...current, ...addedFiles]);
     setPhotos((current) => [...current, ...addedFiles.map((file) => URL.createObjectURL(file))]);
   };
+  const clearReceiptFields = () => {
+    photos.forEach((photo) => URL.revokeObjectURL(photo));
+    setCategory('iPhone');
+    setModelId('');
+    setQuery('');
+    setStorage('');
+    setColor('');
+    setSource('local');
+    setBattery('');
+    setSalePrice('');
+    setIssues({});
+    setReplacementParts({});
+    setPhotos([]);
+    setPhotoFiles([]);
+    setCustomer({ name: '', phone: '', imei: '', note: '' });
+    setCopied(false);
+    setPreview(false);
+    if (fileInput.current) fileInput.current.value = '';
+  };
   const receiptText = [
     'PHIẾU THU MÁY',
     `Nhân viên: ${employee}`,
@@ -153,7 +174,37 @@ export default function BuyBack() {
     ...(battery && Number(battery) >= batteryUpgradeThreshold
       ? ['  • Pin từ 90% trở lên: không trừ']
       : []),
+    ...(customer.note ? [`Ghi chú: ${customer.note}`] : []),
     `  • Giá tạm tính: ${number(finalPrice)}`,
+  ].join('\n');
+  const telegramCaption = [
+    '<b>🧾 PHIẾU THU ĐỀ NGHỊ THU MÁY</b>',
+    '━━━━━━━━━━━━━━━━━━',
+    '<b>THÔNG TIN THIẾT BỊ</b>',
+    `<b>${escapeTelegramHtml(model?.name ?? 'Chưa chọn máy')}</b> · ${escapeTelegramHtml(storage)} · ${escapeTelegramHtml(color)}`,
+    `Nguồn: ${escapeTelegramHtml(source === 'international' ? 'Mã nước ngoài' : 'Chính hãng Việt Nam')}`,
+    ...(battery ? [`Pin thực tế: ${escapeTelegramHtml(battery)}%`] : []),
+    '',
+    '<b>KHÁCH HÀNG</b>',
+    `Tên: ${escapeTelegramHtml(customer.name || '—')} · SĐT: ${escapeTelegramHtml(customer.phone || '—')}`,
+    `IMEI: ${escapeTelegramHtml(customer.imei || '—')}`,
+    '',
+    '<b>TÌNH TRẠNG / KHẤU TRỪ</b>',
+    ...(deductions.length
+      ? deductions.map(
+          (item) => `• ${escapeTelegramHtml(item.label)}: <code>-${number(item.amount)}</code>`
+        )
+      : ['• Máy bình thường, chưa ghi nhận khoản trừ']),
+    ...(battery && Number(battery) >= batteryUpgradeThreshold
+      ? ['• Pin từ 90% trở lên: không trừ']
+      : []),
+    '',
+    `<b>Giá máy 99%:</b> ${number(startingPrice)}`,
+    `<b>Giá thu ${Math.round(rate * 100)}%:</b> ${number(rateAmount)}`,
+    `<b>GIÁ TẠM TÍNH: ${number(finalPrice)}</b>`,
+    ...(customer.note ? ['', `<i>Ghi chú: ${escapeTelegramHtml(customer.note)}</i>`] : []),
+    '',
+    `<i>Nhân viên: ${escapeTelegramHtml(employee)} · ${escapeTelegramHtml(branch)}</i>`,
   ].join('\n');
 
   const copyReceipt = async () => {
@@ -173,6 +224,7 @@ export default function BuyBack() {
     try {
       const form = new FormData();
       form.set('text', receiptText);
+      form.set('telegram_html', telegramCaption);
       photoFiles.forEach((photo) => form.append('photos', photo, photo.name));
       const response = await fetch('/api/buyback/telegram', {
         method: 'POST',
@@ -185,7 +237,11 @@ export default function BuyBack() {
         photoCount?: number;
       };
       if (!response.ok || !result.ok) throw new Error(result.error || 'Gửi phiếu thất bại.');
-      setShareMessage(`Đã gửi phiếu và ${result.photoCount ?? 0} ảnh vào nhóm Telegram.`);
+      const photoCount = result.photoCount ?? 0;
+      clearReceiptFields();
+      setShareMessage(
+        `Đã gửi phiếu cùng ${photoCount} ảnh vào Telegram. Form đã xóa, có thể nhập phiếu mới.`
+      );
     } catch (error) {
       setShareMessage(error instanceof Error ? error.message : 'Không thể gửi phiếu tới Telegram.');
     } finally {
@@ -626,6 +682,16 @@ export default function BuyBack() {
         </aside>
       </div>
 
+      {shareMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`rounded-xl border px-4 py-3 text-sm ${shareMessage.startsWith('Đã gửi') ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : shareMessage.startsWith('Đang gửi') ? 'border-slate-200 bg-white text-slate-600' : 'border-red-200 bg-red-50 text-red-800'}`}
+        >
+          {shareMessage}
+        </div>
+      )}
+
       {preview && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4"
@@ -768,9 +834,6 @@ export default function BuyBack() {
                 {sending ? 'Đang gửi…' : 'Gửi qua Telegram'}
               </button>
             </div>
-            {shareMessage && (
-              <p className="mt-2 text-right text-xs text-slate-500 print:hidden">{shareMessage}</p>
-            )}
           </div>
         </div>
       )}

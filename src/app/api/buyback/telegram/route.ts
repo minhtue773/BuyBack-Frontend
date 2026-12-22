@@ -39,17 +39,12 @@ export async function POST(request: Request) {
   try {
     const form = await request.formData();
     const text = String(form.get('text') ?? '').trim();
+    const telegramHtml = String(form.get('telegram_html') ?? text).trim();
     const photos = form
       .getAll('photos')
       .filter((value): value is File => value instanceof File && value.size > 0);
 
     if (!text) return Response.json({ error: 'Nội dung phiếu đang trống.' }, { status: 400 });
-    if (text.length > 4096) {
-      return Response.json(
-        { error: 'Nội dung phiếu vượt giới hạn 4.096 ký tự của Telegram.' },
-        { status: 400 }
-      );
-    }
     if (photos.length > MAX_PHOTOS) {
       return Response.json(
         { error: `Chỉ gửi tối đa ${MAX_PHOTOS} ảnh cho mỗi phiếu.` },
@@ -63,15 +58,31 @@ export async function POST(request: Request) {
       return Response.json({ error: 'Mỗi ảnh cần nhỏ hơn hoặc bằng 10 MB.' }, { status: 400 });
     }
 
-    const messageForm = new FormData();
-    messageForm.set('chat_id', chatId);
-    messageForm.set('text', text);
-    await callTelegram('sendMessage', messageForm);
+    if (photos.length && text.length > 1024) {
+      return Response.json(
+        { error: 'Nội dung kèm ảnh vượt giới hạn caption 1.024 ký tự của Telegram.' },
+        { status: 400 }
+      );
+    }
 
-    if (photos.length === 1) {
+    if (!photos.length) {
+      if (text.length > 4096) {
+        return Response.json(
+          { error: 'Nội dung phiếu vượt giới hạn 4.096 ký tự của Telegram.' },
+          { status: 400 }
+        );
+      }
+      const messageForm = new FormData();
+      messageForm.set('chat_id', chatId);
+      messageForm.set('text', telegramHtml);
+      messageForm.set('parse_mode', 'HTML');
+      await callTelegram('sendMessage', messageForm);
+    } else if (photos.length === 1) {
       const photoForm = new FormData();
       photoForm.set('chat_id', chatId);
       photoForm.set('photo', photos[0], photos[0].name || 'buyback-photo.jpg');
+      photoForm.set('caption', telegramHtml);
+      photoForm.set('parse_mode', 'HTML');
       await callTelegram('sendPhoto', photoForm);
     } else if (photos.length > 1) {
       const photoForm = new FormData();
@@ -79,7 +90,11 @@ export async function POST(request: Request) {
       photoForm.set(
         'media',
         JSON.stringify(
-          photos.map((photo, index) => ({ type: 'photo', media: `attach://photo${index}` }))
+          photos.map((photo, index) => ({
+            type: 'photo',
+            media: `attach://photo${index}`,
+            ...(index === 0 ? { caption: telegramHtml, parse_mode: 'HTML' } : {}),
+          }))
         )
       );
       photos.forEach((photo, index) =>
