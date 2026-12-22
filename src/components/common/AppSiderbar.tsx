@@ -1,6 +1,14 @@
 'use client';
 
-import { LayoutDashboard, QrCode, History, Receipt, Settings, LogOut } from 'lucide-react';
+import {
+  LayoutDashboard,
+  QrCode,
+  History,
+  Receipt,
+  Settings,
+  LogOut,
+  ArrowLeftRight,
+} from 'lucide-react';
 
 import {
   Sidebar,
@@ -28,6 +36,11 @@ const navItems = [
     title: 'Check IMEI',
     url: '/check-imei',
     icon: QrCode,
+  },
+  {
+    title: 'Thu máy',
+    url: '/buyback',
+    icon: ArrowLeftRight,
   },
   {
     title: 'Lịch sử đơn',
