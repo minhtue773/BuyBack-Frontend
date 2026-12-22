@@ -53,9 +53,12 @@ export default function BuyBack() {
   const [employee, setEmployee] = useState('Nguyễn Thế Luân');
   const [branch, setBranch] = useState('Phòng kỹ thuật');
   const [photos, setPhotos] = useState<string[]>([]);
+  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
   const [customer, setCustomer] = useState({ name: '', phone: '', imei: '', note: '' });
   const [preview, setPreview] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [shareMessage, setShareMessage] = useState('');
+  const [sending, setSending] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const model = buybackSeed.find((item) => item.id === modelId);
   const models = buybackSeed.filter(
@@ -132,12 +135,9 @@ export default function BuyBack() {
   };
   const addPhotos = (files: FileList | null) => {
     if (!files) return;
-    setPhotos((current) => [
-      ...current,
-      ...Array.from(files)
-        .slice(0, 6 - current.length)
-        .map((file) => URL.createObjectURL(file)),
-    ]);
+    const addedFiles = Array.from(files).slice(0, Math.max(0, 6 - photos.length));
+    setPhotoFiles((current) => [...current, ...addedFiles]);
+    setPhotos((current) => [...current, ...addedFiles.map((file) => URL.createObjectURL(file))]);
   };
   const receiptText = [
     'PHIẾU THU MÁY',
@@ -163,6 +163,33 @@ export default function BuyBack() {
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const shareReceipt = async () => {
+    if (sending) return;
+    setSending(true);
+    setShareMessage('Đang gửi phiếu và ảnh đến nhóm Telegram…');
+    try {
+      const form = new FormData();
+      form.set('text', receiptText);
+      photoFiles.forEach((photo) => form.append('photos', photo, photo.name));
+      const response = await fetch('/api/buyback/telegram', {
+        method: 'POST',
+        body: form,
+        credentials: 'same-origin',
+      });
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        photoCount?: number;
+      };
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Gửi phiếu thất bại.');
+      setShareMessage(`Đã gửi phiếu và ${result.photoCount ?? 0} ảnh vào nhóm Telegram.`);
+    } catch (error) {
+      setShareMessage(error instanceof Error ? error.message : 'Không thể gửi phiếu tới Telegram.');
+    } finally {
+      setSending(false);
     }
   };
 
@@ -460,9 +487,14 @@ export default function BuyBack() {
                   />
                   <button
                     aria-label={`Xóa ảnh ${index + 1}`}
-                    onClick={() =>
-                      setPhotos(photos.filter((_, imageIndex) => imageIndex !== index))
-                    }
+                    onClick={() => {
+                      setPhotos((current) =>
+                        current.filter((_, imageIndex) => imageIndex !== index)
+                      );
+                      setPhotoFiles((current) =>
+                        current.filter((_, imageIndex) => imageIndex !== index)
+                      );
+                    }}
                     className="absolute top-1 right-1 rounded-full bg-white/90 p-1 text-slate-700 opacity-0 shadow transition group-hover:opacity-100"
                   >
                     <X size={14} />
@@ -729,18 +761,16 @@ export default function BuyBack() {
             </div>
             <div className="mt-2 flex flex-wrap justify-end gap-2 print:hidden">
               <button
-                onClick={() =>
-                  window.open(
-                    `https://t.me/share/url?url=&text=${encodeURIComponent(receiptText)}`,
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-                className="min-h-10 rounded-xl bg-red-600 px-3 text-xs font-semibold text-white"
+                onClick={() => void shareReceipt()}
+                disabled={sending}
+                className="min-h-10 rounded-xl bg-red-600 px-3 text-xs font-semibold text-white disabled:cursor-wait disabled:opacity-60"
               >
-                Gửi về group Telegram
+                {sending ? 'Đang gửi…' : 'Gửi qua Telegram'}
               </button>
             </div>
+            {shareMessage && (
+              <p className="mt-2 text-right text-xs text-slate-500 print:hidden">{shareMessage}</p>
+            )}
           </div>
         </div>
       )}
