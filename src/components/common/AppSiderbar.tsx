@@ -32,11 +32,11 @@ const navItems = [
     url: '/',
     icon: LayoutDashboard,
   },
-  {
-    title: 'Check IMEI',
-    url: '/check-imei',
-    icon: QrCode,
-  },
+  // {
+  //   title: 'Check IMEI',
+  //   url: '/check-imei',
+  //   icon: QrCode,
+  // },
   {
     title: 'Thu máy',
     url: '/buyback',
