@@ -1,5 +1,3 @@
-import { cookies } from 'next/headers';
-
 export const runtime = 'nodejs';
 
 const MAX_PHOTOS = 6;
@@ -27,18 +25,8 @@ async function callTelegram(method: string, body: FormData) {
 }
 
 export async function POST(request: Request) {
-  const sessionToken = (await cookies()).get('token')?.value;
-  // Auth proxy is currently disabled in this app's local development setup.
-  // Keep production protected while allowing the local Buyback UI to exercise the endpoint.
-  if (!sessionToken && process.env.NODE_ENV === 'production') {
-    return Response.json(
-      { error: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' },
-      { status: 401 }
-    );
-  }
-
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) {
+  if (!origin || origin !== new URL(request.url).origin) {
     return Response.json({ error: 'Yêu cầu không hợp lệ.' }, { status: 403 });
   }
 
