@@ -1,0 +1,6558 @@
+{
+  "tc": {
+    "may": [
+      {
+        "ten": "Duo",
+        "pt": 85,
+        "truThap": 0,
+        "truGiua": 0,
+        "truCao": 0,
+        "ptQt": 80
+      },
+      {
+        "ten": "18 Pro Max",
+        "pt": 88,
+        "truThap": 0,
+        "truGiua": 0,
+        "truCao": 0,
+        "ptQt": 83
+      },
+      {
+        "ten": "18 Pro",
+        "pt": 88,
+        "truThap": 0,
+        "truGiua": 0,
+        "truCao": 0,
+        "ptQt": 83
+      },
+      {
+        "ten": "17 Pro Max",
+        "pt": 88,
+        "truThap": 3000000,
+        "truGiua": 2500000,
+        "truCao": 1000000,
+        "ptQt": 83,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 13000000,
+                "den": 13000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 8000000,
+                "den": 8000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 4500000,
+                "den": 4500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 6000000,
+                "den": 6000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "pin thay báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 700000,
+                "den": 700000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 9000000,
+                "den": 9000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 4500000,
+                "den": 4500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 7000000,
+                "den": 7000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 7000000,
+                "den": 7000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "ngoaiLe": [
+          {
+            "nguon": "mt",
+            "pt": 85,
+            "mau": "cam vũ trụ",
+            "dl": "256GB"
+          },
+          {
+            "nguon": "ngoai",
+            "pt": 85,
+            "mau": "cam vũ trụ",
+            "dl": "256GB"
+          },
+          {
+            "nguon": "qt",
+            "pt": 80,
+            "mau": "cam vũ trụ"
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "17 Pro",
+        "pt": 88,
+        "truThap": 3000000,
+        "truGiua": 2500000,
+        "truCao": 1000000,
+        "ptQt": 83,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 11000000,
+                "den": 11000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 7000000,
+                "den": 7000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 4500000,
+                "den": 4500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 6000000,
+                "den": 6000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "pin thay báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 700000,
+                "den": 700000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 8000000,
+                "den": 8000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3500000,
+                "den": 3500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "17",
+        "pt": 88,
+        "truThap": 3000000,
+        "truGiua": 2500000,
+        "truCao": 1000000,
+        "ptQt": 83,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 11000000,
+                "den": 11000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 6000000,
+                "den": 6000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "pin thay báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 700000,
+                "den": 700000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3500000,
+                "den": 3500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "17e",
+        "pt": 85,
+        "truThap": 3000000,
+        "truGiua": 2500000,
+        "truCao": 1000000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 11000000,
+                "den": 11000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 6000000,
+                "den": 6000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "pin thay báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 700000,
+                "den": 700000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "Air",
+        "pt": 85,
+        "truThap": 3000000,
+        "truGiua": 2500000,
+        "truCao": 1000000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 11000000,
+                "den": 11000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 6000000,
+                "den": 6000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "pin thay báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 700000,
+                "den": 700000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "16 Pro Max",
+        "pt": 85,
+        "truThap": 2000000,
+        "truGiua": 1500000,
+        "truCao": 800000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 11500000,
+                "den": 11500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 7000000,
+                "den": 7000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 5000000,
+                "den": 5000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "16 Pro",
+        "pt": 85,
+        "truThap": 2000000,
+        "truGiua": 1500000,
+        "truCao": 800000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 10000000,
+                "den": 10000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 5000000,
+                "den": 5000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "16 Plus",
+        "pt": 85,
+        "truThap": 1800000,
+        "truGiua": 1500000,
+        "truCao": 800000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 9000000,
+                "den": 9000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 5000000,
+                "den": 5000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "16",
+        "pt": 85,
+        "truThap": 1800000,
+        "truGiua": 1500000,
+        "truCao": 800000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 8000000,
+                "den": 8000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 5000000,
+                "den": 5000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "16e",
+        "pt": 85,
+        "truThap": 1800000,
+        "truGiua": 1500000,
+        "truCao": 800000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 8000000,
+                "den": 8000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 5000000,
+                "den": 5000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay báo chính hãng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "15 Pro Max",
+        "pt": 85,
+        "truThap": 1000000,
+        "truGiua": 800000,
+        "truCao": 600000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 10000000,
+                "den": 10000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "15 Pro",
+        "pt": 85,
+        "truThap": 1000000,
+        "truGiua": 800000,
+        "truCao": 600000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 8500000,
+                "den": 8500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "15 Plus",
+        "pt": 85,
+        "truThap": 1000000,
+        "truGiua": 800000,
+        "truCao": 600000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "15",
+        "pt": 85,
+        "truThap": 800000,
+        "truGiua": 700000,
+        "truCao": 600000,
+        "ptQt": 80,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Pin đã thay",
+            "muc": [
+              {
+                "ten": "pin thay báo LKKXĐ, sử dụng trên 90%",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1800000,
+                "den": 1800000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "14 Pro Max",
+        "pt": 80,
+        "truThap": 800000,
+        "truGiua": 700000,
+        "truCao": 600000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 8500000,
+                "den": 8500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2200000,
+                "den": 2200000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt, bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "14 Pro",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 7500000,
+                "den": 7500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 6000000,
+                "den": 6000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2200000,
+                "den": 2200000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt, bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1700000,
+                "den": 1700000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "14 Plus",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3300000,
+                "den": 3300000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1200000,
+                "den": 1200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1700000,
+                "den": 1700000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "14",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 4000000,
+                "den": 4000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1200000,
+                "den": 1200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "nứt sườn",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1700000,
+                "den": 1700000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "13 Pro Max",
+        "pt": 75,
+        "truThap": 700000,
+        "truGiua": 600000,
+        "truCao": 500000,
+        "ptQt": 70,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1400000,
+                "den": 1400000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1300000,
+                "den": 1300000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "nứt, bể kính nặng",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2200000,
+                "den": 2200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3300000,
+                "den": 3300000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "13 Pro",
+        "pt": 75,
+        "truThap": 700000,
+        "truGiua": 600000,
+        "truCao": 500000,
+        "ptQt": 70,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 5000000,
+                "den": 5000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 3000000,
+                "den": 3000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1400000,
+                "den": 1400000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1300000,
+                "den": 1300000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "nứt, bể kính nặng",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2200000,
+                "den": 2200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 3300000,
+                "den": 3300000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "13",
+        "pt": 80,
+        "truThap": 700000,
+        "truGiua": 600000,
+        "truCao": 500000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1800000,
+                "den": 1800000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1100000,
+                "den": 1100000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 600000,
+                "den": 600000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 700000,
+                "den": 700000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 2300000,
+                "den": 2300000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "nứt sườn, bể kính nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "13 mini",
+        "pt": 80,
+        "truThap": 700000,
+        "truGiua": 600000,
+        "truCao": 500000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1800000,
+                "den": 1800000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1100000,
+                "den": 1100000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 600000,
+                "den": 600000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 700000,
+                "den": 700000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ, sử dụng",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 2300000,
+                "den": 2300000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "nứt sườn, bể kính nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1400000,
+                "den": 1400000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "12 Pro Max",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 5500000,
+                "den": 5500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 4000000,
+                "den": 4000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 4500000,
+                "den": 4500000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2200000,
+                "den": 2200000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "nứt, bể kính nặng",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2200000,
+                "den": 2200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2800000,
+                "den": 2800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "12 Pro",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 3500000,
+                "den": 3500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2700000,
+                "den": 2700000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 3300000,
+                "den": 3300000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 2200000,
+                "den": 2200000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 2500000,
+                "den": 2500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1200000,
+                "den": 1200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "nứt sườn, bể kính nặng",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 2800000,
+                "den": 2800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "12",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 2800000,
+                "den": 2800000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1200000,
+                "den": 1200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "nứt sườn, bể kính nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 100000,
+                "den": 100000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1300000,
+                "den": 1300000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1100000,
+                "den": 1100000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "12 mini",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 400000,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "màn hư",
+                "tu": 2500000,
+                "den": 2500000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đánh kính – cấn phôi",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "bể kính nặng",
+                "tu": 2300000,
+                "den": 2300000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1500000,
+                "den": 1500000
+              }
+            ]
+          },
+          {
+            "bo": "Màn hình đã thay",
+            "muc": [
+              {
+                "ten": "màn thay zin báo sử dụng",
+                "tu": 500000,
+                "den": 500000
+              },
+              {
+                "ten": "màn thay zin báo LKKXĐ – dính iCloud",
+                "tu": 2000000,
+                "den": 2000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1700000,
+                "den": 1700000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1200000,
+                "den": 1200000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau đã thay",
+            "muc": [
+              {
+                "ten": "camera thay zin báo LKKXĐ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "sườn hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "mẻ kính góc",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "nứt sườn, bể kính nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "trầy nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "trầy vừa",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "trầy nặng",
+                "tu": 1300000,
+                "den": 1300000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm tím nhẹ",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "đốm tím vừa",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm tím nặng",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "đốm nhẹ",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "đốm vừa",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "đốm nặng",
+                "tu": 1100000,
+                "den": 1100000
+              }
+            ]
+          }
+        ],
+        "pinThap": 83
+      },
+      {
+        "ten": "11 Pro Max",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3300000,
+                "den": 3300000
+              },
+              {
+                "ten": "đánh kính – trầy nặng – nứt kính",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2300000,
+                "den": 2300000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1500000,
+                "den": 1800000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1600000,
+                "den": 1600000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 700000,
+                "den": 700000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước / Face ID",
+            "muc": [
+              {
+                "ten": "đốm tím, hư cam, Face ID",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "11 Pro",
+        "pt": 80,
+        "truThap": 600000,
+        "truGiua": 500000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 3000000,
+                "den": 3000000
+              },
+              {
+                "ten": "đánh kính – trầy nặng – nứt kính",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1300000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 700000,
+                "den": 700000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "11",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đánh kính – trầy nặng – nứt kính",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 700000,
+                "den": 700000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 800000,
+                "den": 800000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "XS Max",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2800000,
+                "den": 2800000
+              },
+              {
+                "ten": "đánh kính – trầy nặng – nứt kính",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 1000000,
+                "den": 1000000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1800000,
+                "den": 1800000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 1300000,
+                "den": 1300000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước / Face ID",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "XS",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng – nứt kính",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 700000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "XR",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng – ám – nứt kính",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 700000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "X",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng – nứt kính",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 700000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ten": "SE 2022",
+        "pt": 80,
+        "truThap": 500000,
+        "truGiua": 400000,
+        "truCao": 0,
+        "ptQt": 75,
+        "loi": [
+          {
+            "bo": "Màn hình",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 2000000,
+                "den": 2000000
+              },
+              {
+                "ten": "trầy nặng – nứt kính",
+                "tu": 1000000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 800000,
+                "den": 800000
+              }
+            ]
+          },
+          {
+            "bo": "Sườn, vỏ",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 700000,
+                "den": 1000000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          },
+          {
+            "bo": "Cam sau",
+            "muc": [
+              {
+                "ten": "hư",
+                "tu": 1200000,
+                "den": 1200000
+              },
+              {
+                "ten": "lỗi nặng",
+                "tu": 900000,
+                "den": 900000
+              },
+              {
+                "ten": "lỗi nhẹ",
+                "tu": 600000,
+                "den": 600000
+              }
+            ]
+          },
+          {
+            "bo": "Cam trước",
+            "muc": [
+              {
+                "ten": "cam hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "Face ID hư",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nặng nhiều",
+                "tu": 1500000,
+                "den": 1500000
+              },
+              {
+                "ten": "đốm đen nhẹ",
+                "tu": 500000,
+                "den": 500000
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ghiChu": "Theo FILE THÂU MÁY của PKD. Giá tính cho máy loại 1. Lỗi màn, camera, sườn, Face ID hoặc linh kiện đã thay: trừ theo file thu máy, hỏi group Kỹ thuật. Tuỳ tình trạng máy, quản lý xem xét hỗ trợ giá tốt nhất.",
+    "ipad": {
+      "dong": [
+        {
+          "ten": "iPad Pro M5 11\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 89,
+          "chiTiet": "Màn hình: hư phải thay −14tr · trầy nặng −5tr · nứt kính −9tr · trầy nhẹ −2tr–4tr\nCam sau: hư phải thay −3tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −7tr · lỗi nặng −3,5tr–4tr · trầy nhẹ −1,5tr–2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro M5 13\"",
+          "pt": [85, 80, 75],
+          "truPin": 2000000,
+          "nguongPin": 89,
+          "chiTiet": "Màn hình: hư phải thay −16tr · trầy nặng −5tr · nứt kính −9tr · trầy nhẹ −2tr–4tr\nCam sau: hư phải thay −3tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −9tr · lỗi nặng −4tr–4,5tr · trầy nhẹ −2tr–2,5tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro M4 11\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 89,
+          "chiTiet": "Màn hình: hư phải thay −12tr · trầy nặng −5tr · nứt kính −9tr · trầy nhẹ −2tr–4tr\nCam sau: hư phải thay −3tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −5,5tr · lỗi nặng −3,5tr–4tr · trầy nhẹ −1,5tr–2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro M4 13\"",
+          "pt": [85, 80, 75],
+          "truPin": 2000000,
+          "nguongPin": 89,
+          "chiTiet": "Màn hình: hư phải thay −14tr · trầy nặng −5tr · nứt kính −9tr · trầy nhẹ −2tr–4tr\nCam sau: hư phải thay −3tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −6tr · lỗi nặng −4tr–4,5tr · trầy nhẹ −2tr–2,5tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 12.9\" M2 2022",
+          "pt": [85, 80, 75],
+          "truPin": 1000000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −10tr · trầy nặng −3,5tr · nứt kính −6tr · trầy nhẹ −900k–1,5tr\nCam sau: hư phải thay −2,8tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −4,5tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 11\" M2 2022",
+          "pt": [85, 80, 75],
+          "truPin": 900000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −7tr · trầy nặng −3,5tr · nứt kính −5tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −2,5tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −3,5tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 12.9\" M1 2021",
+          "pt": [85, 80, 75],
+          "truPin": 900000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −8,5tr · trầy nặng −3,5tr · nứt kính −5tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −2,5tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −3,7tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 11\" M1 2021",
+          "pt": [85, 80, 75],
+          "truPin": 900000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −7tr · trầy nặng −2,5tr · nứt kính −4tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −2,5tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −3,5tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 12.9\" 2020",
+          "pt": [85, 80, 75],
+          "truPin": 900000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −5,3tr · trầy nặng −2,5tr · nứt kính −3,5tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −2tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −3,5tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Pro 11\" 2020",
+          "pt": [85, 80, 75],
+          "truPin": 800000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −5,5tr · trầy nặng −2tr · nứt kính −3tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −1,5tr · lỗi nặng −1tr · trầy nhẹ −700k\nSườn: hư phải thay −3,5tr · lỗi nặng −2tr–2,5tr · trầy nhẹ −800k–1,2tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 8 M4 13\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Cam sau: hư phải thay −2,5tr · lỗi nặng −2tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −5tr · lỗi nặng −4tr · trầy nhẹ −2tr–3tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 8 M4 11\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Cam sau: hư phải thay −2,5tr · lỗi nặng −2tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −4tr · lỗi nặng −3tr · trầy nhẹ −1,5tr–2,5tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 7 M3 13\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Cam sau: hư phải thay −2,5tr · lỗi nặng −2tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −5tr · lỗi nặng −4tr · trầy nhẹ −2tr–3tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 7 M3 11\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Cam sau: hư phải thay −2,5tr · lỗi nặng −2tr · trầy nhẹ −1,5tr\nSườn: hư phải thay −4tr · lỗi nặng −3tr · trầy nhẹ −1,5tr–2,5tr\nCam trước/Face ID: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 6 M2 11\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −7tr · trầy nặng −4tr · nứt kính −5tr · trầy nhẹ −1,5tr–3tr\nCam sau: hư phải thay −2tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −4tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr–2tr\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 6 M2 13\"",
+          "pt": [85, 80, 75],
+          "truPin": 1500000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −8tr · trầy nặng −4tr · nứt kính −5tr · trầy nhẹ −1,5tr–3tr\nCam sau: hư phải thay −2tr · lỗi nặng −1,5tr · trầy nhẹ −1tr\nSườn: hư phải thay −4tr · lỗi nặng −2,5tr · trầy nhẹ −1,5tr–2tr\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 5 2022",
+          "pt": [85, 80, 75],
+          "truPin": 800000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −4,2tr · trầy nặng −2,5tr · nứt kính −4tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −1,2tr · lỗi nặng −800k · trầy nhẹ −500k\nSườn: hư phải thay −3tr · lỗi nặng −1,5tr · trầy nhẹ −800k–1tr\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Air 4 2020",
+          "pt": [85, 80, 75],
+          "truPin": 600000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −4,2tr · trầy nặng −2,5tr · nứt kính −3tr · trầy nhẹ −800k–1tr\nCam sau: hư phải thay −1tr · lỗi nặng −800k · trầy nhẹ −500k\nSườn: hư phải thay −3tr · lỗi nặng −1,5tr · trầy nhẹ −800k–1tr\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Gen 11 A16",
+          "pt": [85, 80, 75],
+          "truPin": 1000000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −3,8tr · trầy nặng −1tr · nứt kính −2,5tr · trầy nhẹ −700k\nSườn: hư phải thay −3tr · lỗi nặng −2tr · trầy nhẹ −1tr\nCam sau: hư phải thay −1,5tr · lỗi nặng −1tr\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Gen 10 2022",
+          "pt": [85, 80, 75],
+          "truPin": 600000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −3,5tr · trầy nặng −1tr · nứt kính −2,5tr · trầy nhẹ −700k\nSườn: hư phải thay −2,5tr · lỗi nặng −900k–1,5tr · trầy nhẹ −600k\nCam sau: hư phải thay −1,2tr · lỗi nặng −700k\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Gen 9 2021",
+          "pt": [85, 80, 75],
+          "truPin": 500000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −3,5tr · trầy nặng −1tr · nứt kính −2,5tr · trầy nhẹ −700k\nSườn: hư phải thay −2,5tr · lỗi nặng −900k–1,5tr\nCam sau: hư phải thay −850k · lỗi nặng −600k\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Gen 8 2020",
+          "pt": [85, 80, 75],
+          "truPin": 500000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −2,3tr · trầy nặng −1tr · nứt kính −1,8tr · trầy nhẹ −500k\nSườn: hư phải thay −1,5tr · lỗi nặng −650k\nCam sau: hư phải thay −750k · lỗi nặng −500k\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad Gen 7 2019",
+          "pt": [85, 80, 75],
+          "truPin": 500000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −2,3tr · trầy nặng −1tr · nứt kính −1,8tr · trầy nhẹ −500k\nSườn: hư phải thay −950k · lỗi nặng −550k\nCam sau: hư phải thay −750k · lỗi nặng −500k\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad mini 6–7",
+          "pt": [85, 80, 75],
+          "truPin": 600000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −5,7tr · trầy nặng −2tr · nứt kính −3,5tr · trầy nhẹ −600k\nSườn: hư phải thay −2,5tr · lỗi nặng −1,5tr · trầy nhẹ −600k\nCam sau: hư phải thay −850k\nVân tay: liên hệ Kỹ thuật"
+        },
+        {
+          "ten": "iPad mini 5 2019",
+          "pt": [85, 80, 75],
+          "truPin": 600000,
+          "nguongPin": 87,
+          "chiTiet": "Màn hình: hư phải thay −2,8tr · trầy nặng −1tr · nứt kính −1,8tr · trầy nhẹ −500k\nSườn: hư phải thay −1,5tr · lỗi nặng −1tr · trầy nhẹ −600k\nCam sau: hư phải thay −850k\nVân tay: liên hệ Kỹ thuật"
+        }
+      ],
+      "ghiChu": "Theo FILE THÂU MÁY của PKD, sheet iPad. % tính trên giá máy 99%. Máy lỗi linh kiện: trừ theo mục “Trừ thêm khi lỗi linh kiện”, máy lỗi nặng hỏi group Kỹ thuật."
+    },
+    "macbook": {
+      "dong": [
+        {
+          "ten": "MacBook Neo",
+          "pt": [80, 80, 75, 75],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Air M1",
+          "pt": [70, 75, 65, 70],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Air M2 13\"",
+          "pt": [75, 80, 70, 75],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Air M2 15\"",
+          "pt": [75, 80, 70, 75],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Air M4–M5 15\"",
+          "pt": [80, 80, 80, 80],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M1 13\"",
+          "pt": [70, 75, 65, 70],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M1 14\" & 16\"",
+          "pt": [65, 70, 60, 65],
+          "truPk": 1000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M2 13\"",
+          "pt": [70, 75, 65, 70],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M2 14\" & 16\"",
+          "pt": [65, 70, 60, 65],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M3 14\"",
+          "pt": [70, 75, 65, 70],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M3 Pro/Max 14\" & 16\"",
+          "pt": [65, 70, 60, 65],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M4–M5 14\"",
+          "pt": [75, 80, 70, 75],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        },
+        {
+          "ten": "MacBook Pro M4–M5 Pro/Max 14\" & 16\"",
+          "pt": [75, 80, 70, 75],
+          "truPk": 2000000,
+          "dieuKien": "Đầy đủ phụ kiện"
+        }
+      ],
+      "ghiChu": "Theo FILE THÂU MÁY của PKD, sheet MacBook. Giá tính khi máy đầy đủ phụ kiện; thiếu phụ kiện trừ 1–2 triệu tuỳ dòng."
+    },
+    "cu": {
+      "dong": [
+        {
+          "ten": "Apple Watch",
+          "pt": [75, 80, 70, 70],
+          "dieuKien": "Máy đẹp 99%"
+        },
+        {
+          "ten": "AirPods",
+          "pt": [60, 60, 0, 0],
+          "dieuKien": "Máy hoạt động bình thường, máy lỗi không thu"
+        },
+        {
+          "ten": "Pencil, Magic Keyboard, Mouse",
+          "pt": [60, 60, 0, 0],
+          "dieuKien": "Mua tại MT còn bảo hành, máy hoạt động bình thường, máy lỗi không thu"
+        }
+      ],
+      "ghiChu": "Theo FILE THÂU MÁY của PKD, sheet Máy cũ các dòng."
+    },
+    "moi": {
+      "pt": 85,
+      "ngay": 30,
+      "dong": [
+        {
+          "ten": "Apple Watch",
+          "nhanNgoai": true
+        },
+        {
+          "ten": "iPad",
+          "nhanNgoai": true
+        },
+        {
+          "ten": "AirPods",
+          "nhanNgoai": false
+        },
+        {
+          "ten": "iPhone",
+          "nhanNgoai": true
+        },
+        {
+          "ten": "MacBook",
+          "nhanNgoai": true
+        }
+      ],
+      "ghiChu": "Theo FILE THÂU MÁY của PKD, sheet Máy new các dòng. Máy new = chưa kích hoạt, mã VN."
+    },
+    "capNhat": "2026-12-23T06:09:07.207Z",
+    "capNhatBy": "dung.ltminhtuanmobile.com"
+  }
+}

@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  LayoutDashboard,
-  QrCode,
-  History,
-  Receipt,
-  Settings,
-  LogOut,
-  ArrowLeftRight,
-} from 'lucide-react';
+import { LayoutDashboard, LogOut, ArrowLeftRight, CircleDollarSign } from 'lucide-react';
 
 import {
   Sidebar,
@@ -25,37 +17,21 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-// Mảng danh sách các trang navigation
 const navItems = [
   {
     title: 'Dashboard',
     url: '/',
     icon: LayoutDashboard,
   },
-  // {
-  //   title: 'Check IMEI',
-  //   url: '/check-imei',
-  //   icon: QrCode,
-  // },
   {
     title: 'Thu máy',
     url: '/buyback',
     icon: ArrowLeftRight,
   },
   {
-    title: 'Lịch sử đơn',
-    url: '/orders',
-    icon: History,
-  },
-  {
-    title: 'Giao dịch',
-    url: '/transactions',
-    icon: Receipt,
-  },
-  {
-    title: 'Cài đặt',
-    url: '/settings',
-    icon: Settings,
+    title: 'Giá thu',
+    url: '/prices',
+    icon: CircleDollarSign,
   },
 ];
 
@@ -72,9 +48,9 @@ export function AppSidebar() {
               size="lg"
             >
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-amber-500 p-2 font-bold text-white">
-                L
+                T
               </div>
-              <span className="truncate font-semibold">LOGO</span>
+              <span className="truncate font-semibold">Thu máy</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

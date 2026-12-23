@@ -15,15 +15,14 @@ import {
 const routeNameMap: Record<string, string> = {
   '': 'Dashboard',
   'check-imei': 'Check IMEI',
-  orders: 'Lịch sử đơn',
-  transactions: 'Giao dịch',
-  settings: 'Cài đặt',
+  buyback: 'Thu máy',
+  prices: 'Giá thu',
 };
 
 export function DynamicBreadcrumb() {
   const pathname = usePathname();
 
-  // Tách URL thành các đoạn (ví dụ: "/orders/123" -> ["orders", "123"])
+  // Tách URL thành các đoạn để tạo breadcrumb theo route.
   const segments = pathname.split('/').filter(Boolean);
 
   return (

@@ -5,7 +5,6 @@ const LARAVEL_API_URL = process.env.API_BACKEND_URL || 'http://localhost:8000/ap
 export async function sanctumFetch(endpoint: string, options: RequestInit = {}) {
   const cookieStore = await cookies();
   const token = cookieStore.get('token')?.value;
-  console.log(token);
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
