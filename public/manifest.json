@@ -1,6 +1,6 @@
 {
-  "name": "My IMEICHECK App",
-  "short_name": "MT-IMEI",
+  "name": "My BUYBACK App",
+  "short_name": "MT-BUYBACK",
   "description": "Ứng dụng PWA được xây dựng với Next.js",
   "start_url": "/",
   "display": "standalone",
@@ -8,7 +8,7 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/icons/logo.svg",
+      "src": "/icons/logo.png",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -173,11 +173,22 @@ export function ReceiptPreviewDialog({
             <X size={18} />
           </button>
         </div>
-        <div className="border-b-2 border-slate-900 pb-4">
-          <h2 className="text-2xl font-bold">PHIẾU THU MÁY</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Bản xem trước · giá và tình trạng cần xác nhận
-          </p>
+        <div className="flex items-center gap-4 border-b-2 border-slate-900 pb-4">
+          <img
+            src="/images/minh-tuan-mobie-logo.png"
+            alt="Logo Minh Tuấn Mobie"
+            className="h-14 w-14 shrink-0 object-contain"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-extrabold tracking-tight text-slate-900">MINH TUẤN MOBIE</p>
+            <p className="mt-0.5 text-xs font-medium text-slate-600">
+              Hotline: 1800 3355 · 0838 335 577
+            </p>
+            <h2 className="mt-3 text-2xl font-bold">PHIẾU THU MÁY</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Bản xem trước · giá và tình trạng cần xác nhận
+            </p>
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 py-5 text-sm">
           <ReceiptRow label="Nhân viên" value={employee || '—'} />
@@ -244,6 +255,11 @@ export function ReceiptPreviewDialog({
         <div className="flex items-center justify-between border-t-2 border-slate-900 pt-4">
           <span className="font-semibold">Giá thu dự kiến</span>
           <b className="text-xl text-red-700">{modelName ? money(finalPrice) : '—'}</b>
+        </div>
+        <div className="mt-3 flex items-end gap-2 border-b border-dashed border-slate-300 pb-2 text-sm">
+          <span className="shrink-0 font-semibold text-slate-700">Giá hỗ trợ khách hàng:</span>
+          <span aria-hidden="true" className="min-w-24 flex-1 border-b border-slate-500" />
+          <span className="text-slate-600">₫</span>
         </div>
         <div className="mt-10 grid grid-cols-2 text-center text-sm">
           <div>
