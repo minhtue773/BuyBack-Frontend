@@ -7,11 +7,11 @@ import {
   ClipboardList,
   Smartphone,
 } from 'lucide-react';
-import { buybackSeed } from '@/lib/buyback-catalog';
+import type { BuybackModel } from '@/lib/buyback-catalog';
 
 const money = (value: number) => `${new Intl.NumberFormat('vi-VN').format(value)} ₫`;
 
-function getPriceRange(model: (typeof buybackSeed)[number]) {
+function getPriceRange(model: BuybackModel) {
   const prices = Object.values(model.priceTable ?? {}).flatMap((storagePrices) =>
     Object.values(storagePrices)
   );
@@ -21,7 +21,7 @@ function getPriceRange(model: (typeof buybackSeed)[number]) {
   return min === max ? money(min) : `${money(min)} – ${money(max)}`;
 }
 
-export function BuybackDashboard() {
+export function BuybackDashboard({ models: buybackSeed }: { models: BuybackModel[] }) {
   const categories = new Set(buybackSeed.map((model) => model.category));
   const priceTableModels = buybackSeed.filter((model) => model.priceTable);
   const featuredModels = priceTableModels.filter((model) => model.category === 'iPhone');

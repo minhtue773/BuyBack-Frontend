@@ -98,9 +98,7 @@ type ThuCuSeed = {
   };
 };
 
-const products = (maySeed as MaySeed).bg.sp;
-const photos = (maySeed as MaySeed).anh;
-const trade = (tradeSeed as ThuCuSeed).tc;
+export type BuybackRawData = { may: MaySeed; thuCu: ThuCuSeed };
 const normalize = (value: string) =>
   value
     .normalize('NFD')
@@ -139,7 +137,7 @@ function parseDiscount(text?: string) {
   return number;
 }
 
-function matchIpadRule(productName: string) {
+function matchIpadRule(productName: string, trade: ThuCuSeed['tc']) {
   const item = normalize(productName);
   return trade.ipad.dong.find((rule) => {
     const name = normalize(rule.ten);
@@ -169,7 +167,7 @@ function matchIpadRule(productName: string) {
   });
 }
 
-function matchMacbookRule(productName: string) {
+function matchMacbookRule(productName: string, trade: ThuCuSeed['tc']) {
   const item = normalize(productName);
   const matches = trade.macbook.dong.filter((rule) => {
     const name = normalize(rule.ten);
@@ -192,7 +190,7 @@ function matchMacbookRule(productName: string) {
     : matches.find((rule) => !normalize(rule.ten).includes('pro max'));
 }
 
-function findRule(product: SeedProduct): SeedTradeModel | undefined {
+function findRule(product: SeedProduct, trade: ThuCuSeed['tc']): SeedTradeModel | undefined {
   if (product.loai === 'iphone-cu') {
     const name = normalize(product.ten.replace(/^iphone\s*/i, '').replace(/^ipx$/i, 'x'));
     return trade.may.find((rule) => normalize(rule.ten) === name);
@@ -202,8 +200,8 @@ function findRule(product: SeedProduct): SeedTradeModel | undefined {
       ? { ten: product.ten, pt: trade.moi.pt }
       : undefined;
   }
-  if (product.loai === 'ipad') return matchIpadRule(product.ten);
-  if (product.loai === 'macbook') return matchMacbookRule(product.ten);
+  if (product.loai === 'ipad') return matchIpadRule(product.ten, trade);
+  if (product.loai === 'macbook') return matchMacbookRule(product.ten, trade);
   if (product.loai === 'watch')
     return trade.cu.dong.find((rule) => normalize(rule.ten) === 'apple watch');
   if (product.loai === 'pk') {
@@ -317,8 +315,8 @@ function productNotes(product: SeedProduct, rule?: SeedTradeModel) {
     .map((note) => note.trim());
 }
 
-function toModel(product: SeedProduct): PriceCatalogItem {
-  const rule = findRule(product);
+function toModel(product: SeedProduct, trade: ThuCuSeed['tc'], photos: MaySeed['anh']): PriceCatalogItem {
+  const rule = findRule(product, trade);
   const variants = product.bien ?? [];
   const normalVariants = variants.filter((variant) => !variant.khac);
   const variantLabels = [
@@ -417,18 +415,29 @@ function toModel(product: SeedProduct): PriceCatalogItem {
   };
 }
 
-export const priceCatalog: PriceCatalogItem[] = products
-  .filter((product) => productCategory[product.loai] && product.loai !== 'bh')
-  .map(toModel);
+export function buildCatalog(rawData: BuybackRawData) {
+  const products = rawData.may.bg.sp;
+  const photos = rawData.may.anh;
+  const trade = rawData.thuCu.tc;
+  const priceCatalog: PriceCatalogItem[] = products
+    .filter((product) => productCategory[product.loai] && product.loai !== 'bh')
+    .map((product) => toModel(product, trade, photos));
+  const buybackSeed: BuybackModel[] = priceCatalog
+    .filter((model) => model.hasBuybackPolicy && model.basePrice > 0)
+    .map(
+      (model) =>
+        Object.fromEntries(
+          Object.entries(model).filter(([key]) => key !== 'priceCategory' && key !== 'group')
+        ) as unknown as BuybackModel
+    );
+  return { priceCatalog, buybackSeed };
+}
 
-export const buybackSeed: BuybackModel[] = priceCatalog
-  .filter((model) => model.hasBuybackPolicy && model.basePrice > 0)
-  .map(
-    (model) =>
-      Object.fromEntries(
-        Object.entries(model).filter(([key]) => key !== 'priceCategory' && key !== 'group')
-      ) as unknown as BuybackModel
-  );
+export const fallbackRawData: BuybackRawData = {
+  may: maySeed as MaySeed,
+  thuCu: tradeSeed as ThuCuSeed,
+};
+export const { priceCatalog, buybackSeed } = buildCatalog(fallbackRawData);
 
 export function getTradeRate(
   model: BuybackModel,

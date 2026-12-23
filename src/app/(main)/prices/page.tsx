@@ -1,6 +1,7 @@
-import { priceCatalog } from '@/lib/buyback-catalog';
+import { getLiveBuybackCatalog } from '@/lib/buyback-data-store';
 import { TradeInPricePage } from '@/components/buyback/TradeInPricePage';
 
-export default function PricesPage() {
+export default async function PricesPage() {
+  const { priceCatalog } = await getLiveBuybackCatalog();
   return <TradeInPricePage items={priceCatalog} />;
 }

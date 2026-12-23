@@ -1,6 +1,7 @@
-import { buybackSeed } from '@/lib/buyback-catalog';
+import { getLiveBuybackCatalog } from '@/lib/buyback-data-store';
 import BuybackForm from './BuybackForm';
 
-export default function BuybackPage() {
+export default async function BuybackPage() {
+  const { buybackSeed } = await getLiveBuybackCatalog();
   return <BuybackForm models={buybackSeed} />;
 }

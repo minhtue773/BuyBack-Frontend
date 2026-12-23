@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutDashboard, LogOut, ArrowLeftRight, CircleDollarSign } from 'lucide-react';
+import { LayoutDashboard, LogOut, ArrowLeftRight, CircleDollarSign, Database } from 'lucide-react';
 
 import {
   Sidebar,
