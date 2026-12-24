@@ -85,13 +85,16 @@ export function BuybackCategoryTabs({
   );
 }
 
-export function BuybackSeedNotice() {
+export function BuybackSeedNotice({ error }: { error?: string }) {
   return (
-    <div className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-      <CircleHelp className="mt-0.5 shrink-0 text-amber-700" size={17} />
+    <div className={`flex gap-2 rounded-xl border px-4 py-3 text-sm ${error ? 'border-red-200 bg-red-50 text-red-800' : 'border-amber-200 bg-amber-50 text-amber-950'}`}>
+      <CircleHelp className={`mt-0.5 shrink-0 ${error ? 'text-red-700' : 'text-amber-700'}`} size={17} />
       <p>
-        <span className="font-semibold">Nguồn dữ liệu:</span> danh mục và giá tham chiếu lấy từ file
-        máy; tỷ lệ thu, pin và khoản trừ lấy từ file thu cũ.
+        {error ? (
+          <><span className="font-semibold">Không tải được dữ liệu:</span> {error}</>
+        ) : (
+          <><span className="font-semibold">Nguồn dữ liệu:</span> danh mục thiết bị và quy tắc thu mua lấy từ API Laravel.</>
+        )}
       </p>
     </div>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
 import {
   BuybackCategoryTabs,
@@ -24,10 +25,17 @@ import {
 
 const number = (value: number) => new Intl.NumberFormat('vi-VN').format(Math.max(0, value));
 const money = (value: number) => `${number(value)} ₫`;
-const escapeTelegramHtml = (value: string) =>
-  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export default function BuybackForm({ models: catalog }: { models: BuybackModel[] }) {
+export default function BuybackForm({
+  models: catalog,
+  employeeName,
+  catalogError,
+}: {
+  models: BuybackModel[];
+  employeeName: string;
+  catalogError?: string;
+}) {
+  const router = useRouter();
   const [category, setCategory] = useState<BuybackCategory>('iPhone');
   const [modelId, setModelId] = useState('');
   const [query, setQuery] = useState('');
@@ -37,7 +45,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
   const [battery, setBattery] = useState('');
   const [salePrice, setSalePrice] = useState('');
   const [issues, setIssues] = useState<Record<string, string>>({});
-  const [employee, setEmployee] = useState('Nguyễn Thế Luân');
+  const [employee, setEmployee] = useState(employeeName);
   const [branch, setBranch] = useState('Phòng kỹ thuật');
   const [photos, setPhotos] = useState<string[]>([]);
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
@@ -46,6 +54,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
   const [copied, setCopied] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
   const [sending, setSending] = useState(false);
+  const idempotency = useRef<{ signature: string; key: string } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const model = catalog.find((item) => item.id === modelId);
   const models = catalog.filter(
@@ -120,24 +129,6 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
     setPhotoFiles((current) => [...current, ...addedFiles]);
     setPhotos((current) => [...current, ...addedFiles.map((file) => URL.createObjectURL(file))]);
   };
-  const clearReceiptFields = () => {
-    photos.forEach((photo) => URL.revokeObjectURL(photo));
-    setCategory('iPhone');
-    setModelId('');
-    setQuery('');
-    setStorage('');
-    setColor('');
-    setSource('local');
-    setBattery('');
-    setSalePrice('');
-    setIssues({});
-    setPhotos([]);
-    setPhotoFiles([]);
-    setCustomer({ name: '', phone: '', imei: '', note: '' });
-    setCopied(false);
-    setPreview(false);
-    if (fileInput.current) fileInput.current.value = '';
-  };
   const receiptText = [
     'PHIẾU THU MÁY',
     '',
@@ -165,53 +156,6 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
     ...(customer.note ? ['', `Ghi chú: ${customer.note}`] : []),
   ].join('\n');
 
-  const telegramCaption = [
-    '<b>PHIẾU THU MÁY</b>',
-    '━━━━━━━━━━━━━━━━━━',
-
-    `🙍🏼 <b>NHÂN VIÊN PHỤ TRÁCH</b>`,
-    `<i>${escapeTelegramHtml(employee)} · ${escapeTelegramHtml(branch)}</i>`,
-
-    '',
-    '👤 <b>THÔNG TIN KHÁCH HÀNG</b>',
-    `• Họ tên: <b>${escapeTelegramHtml(customer.name || '—')}</b>`,
-    `• SĐT: <code>${escapeTelegramHtml(customer.phone || '—')}</code>`,
-
-    '',
-    '📱 <b>THÔNG TIN THIẾT BỊ</b>',
-    `<b>${escapeTelegramHtml(model?.name ?? 'Chưa chọn máy')}</b>`,
-    `• Dung lượng: ${escapeTelegramHtml(storage)}`,
-    `• Màu sắc: ${escapeTelegramHtml(color)}`,
-    `• Nguồn gốc: ${escapeTelegramHtml(selectedSourceLabel)}`,
-    `• IMEI: <code>${escapeTelegramHtml(customer.imei || '—')}</code>`,
-
-    '',
-    '💰 <b>THÔNG TIN ĐỊNH GIÁ</b>',
-    `• ${escapeTelegramHtml(priceLabel)}: <b>${number(startingPrice)}</b>`,
-    `• Giá thu ${Math.round(rate * 100)}%: <b>${number(rateAmount)}</b>`,
-
-    '',
-    '🛡 <b>TÌNH TRẠNG / KHẤU TRỪ</b>',
-
-    ...(deductions.length
-      ? deductions.map(
-          (item) => `🔸 ${escapeTelegramHtml(item.label)}: <code>-${number(item.amount)}</code>`
-        )
-      : ['🟢 Máy bình thường, chưa ghi nhận khoản trừ']),
-
-    ...(battery && Number(battery) >= batteryUpgradeThreshold
-      ? ['🟢 Pin từ 90% trở lên: không trừ']
-      : []),
-
-    '',
-    '<b>GIÁ TẠM TÍNH</b>',
-    `💵 <b><code>${number(finalPrice)}</code></b>`,
-
-    ...(customer.note
-      ? ['', '🔗<b>Ghi chú</b>', `<blockquote>${escapeTelegramHtml(customer.note)}</blockquote>`]
-      : []),
-  ].join('\n');
-
   const copyReceipt = async () => {
     try {
       await navigator.clipboard.writeText(receiptText);
@@ -222,33 +166,85 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
     }
   };
 
-  const shareReceipt = async () => {
+  const createOrder = async () => {
     if (sending) return;
+    if (!model || !storage || !color || startingPrice <= 0) {
+      setShareMessage('Hãy chọn thiết bị, dung lượng, màu sắc và giá máy hợp lệ trước khi tạo phiếu.');
+      return;
+    }
+    if (finalPrice < 0) {
+      setShareMessage('Giá tạm tính không thể âm. Hãy kiểm tra lại các khoản khấu trừ.');
+      return;
+    }
+
     setSending(true);
-    setShareMessage('Đang gửi phiếu và ảnh đến nhóm Telegram…');
+    setShareMessage('Đang tạo phiếu thu…');
     try {
+      const signature = JSON.stringify({
+        modelId,
+        storage,
+        color,
+        source,
+        battery,
+        salePrice,
+        issues,
+        customer,
+        branch,
+        deductions,
+        photos: photoFiles.map((photo) => [photo.name, photo.size, photo.lastModified]),
+      });
+      if (idempotency.current?.signature !== signature) {
+        idempotency.current = { signature, key: crypto.randomUUID() };
+      }
+
       const form = new FormData();
-      form.set('text', receiptText);
-      form.set('telegram_html', telegramCaption);
-      photoFiles.forEach((photo) => form.append('photos', photo, photo.name));
-      const response = await fetch('/api/buyback/telegram', {
+      form.set('pkd_device_id', model.id);
+      form.set('storage', storage);
+      form.set('color', color);
+      if (customer.name.trim()) form.set('customer_name', customer.name.trim());
+      if (customer.phone.trim()) form.set('customer_phone', customer.phone.trim());
+      if (customer.imei.trim()) form.set('imei', customer.imei.trim());
+      form.set('receipt[branch_name]', branch.trim());
+      form.set('receipt[source_label]', selectedSourceLabel);
+      form.set('receipt[price_label]', priceLabel);
+      form.set('receipt[starting_price]', String(startingPrice));
+      form.set('receipt[rate]', String(rate));
+      form.set('receipt[rate_amount]', String(rateAmount));
+      form.set('receipt[battery_upgrade_threshold]', String(model.batteryUpgradeThreshold || batteryUpgradeThreshold));
+      form.set('receipt[final_price]', String(finalPrice));
+      if (battery) form.set('receipt[battery]', battery);
+      if (customer.note.trim()) form.set('receipt[customer_note]', customer.note.trim());
+      deductions.forEach((item, index) => {
+        form.set(`receipt[deductions][${index}][label]`, item.label);
+        form.set(`receipt[deductions][${index}][amount]`, String(item.amount));
+      });
+      photoFiles.forEach((photo) => form.append('photos[]', photo, photo.name));
+      form.set('idempotency_key', idempotency.current.key);
+
+      const response = await fetch('/api/trade-in-orders', {
         method: 'POST',
         body: form,
         credentials: 'same-origin',
       });
       const result = (await response.json()) as {
-        ok?: boolean;
-        error?: string;
-        photoCount?: number;
+        message?: string;
+        errors?: Record<string, string[]>;
+        data?: { id?: number; order_code?: string };
       };
-      if (!response.ok || !result.ok) throw new Error(result.error || 'Gửi phiếu thất bại.');
-      const photoCount = result.photoCount ?? 0;
-      clearReceiptFields();
-      setShareMessage(
-        `Đã gửi phiếu cùng ${photoCount} ảnh vào Telegram. Form đã xóa, có thể nhập phiếu mới.`
-      );
+      if (response.status === 401) {
+        router.replace('/login?session=expired');
+        return;
+      }
+      if (!response.ok) {
+        const validationMessage = result.errors ? Object.values(result.errors).flat()[0] : undefined;
+        throw new Error(validationMessage || result.message || 'Không tạo được phiếu thu.');
+      }
+      if (!result.data?.id) throw new Error('Laravel chưa trả về mã đơn vừa tạo.');
+      idempotency.current = null;
+      setShareMessage(`Đã tạo phiếu ${result.data.order_code ?? ''}. Đang mở chi tiết…`);
+      router.push(`/trade-in-orders/${result.data.id}`);
     } catch (error) {
-      setShareMessage(error instanceof Error ? error.message : 'Không thể gửi phiếu tới Telegram.');
+      setShareMessage(error instanceof Error ? error.message : 'Không thể tạo phiếu thu.');
     } finally {
       setSending(false);
     }
@@ -258,7 +254,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
     <div className="mx-auto max-w-[1180px] space-y-4 pb-10 text-slate-900">
       <BuybackIntro />
       <BuybackCategoryTabs active={category} counts={categoryCounts} onChange={chooseCategory} />
-      <BuybackSeedNotice />
+      <BuybackSeedNotice error={catalogError} />
 
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
         <div className="space-y-4">
@@ -426,7 +422,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
             onPreview={() => setPreview(true)}
           />
           <p className="flex gap-2 px-1 text-xs leading-relaxed text-slate-500">
-            <ShieldCheck className="shrink-0" size={15} />
+          <ShieldCheck className="shrink-0" size={15} />
             Thông tin khách hàng và giá thu dự kiến cần được khách xác nhận trước khi lập giao dịch
             chính thức.
           </p>
@@ -437,7 +433,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
         <div
           role="status"
           aria-live="polite"
-          className={`rounded-xl border px-4 py-3 text-sm ${shareMessage.startsWith('Đã gửi') ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : shareMessage.startsWith('Đang gửi') ? 'border-slate-200 bg-white text-slate-600' : 'border-red-200 bg-red-50 text-red-800'}`}
+          className={`rounded-xl border px-4 py-3 text-sm ${shareMessage.startsWith('Đã tạo') ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : shareMessage.startsWith('Đang tạo') ? 'border-slate-200 bg-white text-slate-600' : 'border-red-200 bg-red-50 text-red-800'}`}
         >
           {shareMessage}
         </div>
@@ -466,7 +462,7 @@ export default function BuybackForm({ models: catalog }: { models: BuybackModel[
         onClose={() => setPreview(false)}
         onCopy={() => void copyReceipt()}
         onPrint={() => window.print()}
-        onShare={() => void shareReceipt()}
+        onConfirm={() => void createOrder()}
       />
       <style jsx global>{`
         @media print {

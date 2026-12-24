@@ -117,7 +117,7 @@ export function ReceiptPreviewDialog({
   onClose,
   onCopy,
   onPrint,
-  onShare,
+  onConfirm,
 }: {
   open: boolean;
   copied: boolean;
@@ -141,7 +141,7 @@ export function ReceiptPreviewDialog({
   onClose: () => void;
   onCopy: () => void;
   onPrint: () => void;
-  onShare: () => void;
+  onConfirm: () => void;
 }) {
   const money = (value: number) => `${new Intl.NumberFormat('vi-VN').format(Math.max(0, value))} ₫`;
   if (!open) return null;
@@ -295,11 +295,11 @@ export function ReceiptPreviewDialog({
         </div>
         <div className="mt-2 flex flex-wrap justify-end gap-2 print:hidden">
           <button
-            onClick={onShare}
+            onClick={onConfirm}
             disabled={sending}
             className="min-h-10 rounded-xl bg-red-600 px-3 text-xs font-semibold text-white disabled:cursor-wait disabled:opacity-60"
           >
-            {sending ? 'Đang gửi…' : 'Gửi qua Telegram'}
+            {sending ? 'Đang tạo phiếu…' : 'Xác nhận tạo phiếu'}
           </button>
         </div>
       </div>

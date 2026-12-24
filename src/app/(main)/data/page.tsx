@@ -1,12 +1,12 @@
-import { redirect } from 'next/navigation';
-import { getMeAction } from '@/actions/auth';
 import { fallbackRawData } from '@/lib/buyback-catalog';
 import { loadBuybackRawData } from '@/lib/buyback-data-store';
 import { BuybackDataEditor } from '@/components/buyback/BuybackDataEditor';
+import { requirePermission } from '@/lib/current-user';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BuybackDataPage() {
+  await requirePermission('settings.manage');
   let data = fallbackRawData;
   let loadError = '';
   try {

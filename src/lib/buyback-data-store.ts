@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { buildCatalog, fallbackRawData, type BuybackRawData } from '@/lib/buyback-catalog';
+import { backendApi } from '@/lib/backend-api';
 
 type StoredSeedRow = { key: 'may' | 'thu-cu'; payload: unknown };
 
@@ -33,6 +34,30 @@ async function supabaseRequest(path: string, init: RequestInit = {}) {
 
 export function hasSupabaseConfig() {
   return !!getSupabaseConfig();
+}
+
+export async function getBackendBuybackCatalog() {
+  const [catalogResult, rulesResult] = await Promise.all([
+    backendApi<BuybackRawData['may']>(
+      '/pkd/catalog',
+      { method: 'GET', cache: 'no-store' },
+      { authenticated: false, clearSessionOnUnauthorized: false }
+    ),
+    backendApi<BuybackRawData['thuCu']>(
+      '/pkd/trade-in-rules',
+      { method: 'GET', cache: 'no-store' },
+      { authenticated: false, clearSessionOnUnauthorized: false }
+    ),
+  ]);
+
+  if (!catalogResult.success || !catalogResult.data) {
+    throw new Error(catalogResult.error || 'Không tải được danh mục thiết bị từ Laravel.');
+  }
+  if (!rulesResult.success || !rulesResult.data) {
+    throw new Error(rulesResult.error || 'Không tải được quy tắc thu mua từ Laravel.');
+  }
+
+  return buildCatalog({ may: catalogResult.data, thuCu: rulesResult.data });
 }
 
 export async function loadBuybackRawData(): Promise<BuybackRawData> {

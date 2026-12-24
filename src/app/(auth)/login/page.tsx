@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
 import { Controller, useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -10,9 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { GravityStarsBackground } from '@/components/animate-ui/components/backgrounds/gravity-stars';
 import { useTransition } from 'react';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { loginAction } from '@/actions/auth';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from '@/components/ui/toast';
+import { canAccessPath, firstAuthorizedPath } from '@/lib/auth-types';
 
 const formSchema = z.object({
   email: z.email(),
@@ -21,6 +23,29 @@ const formSchema = z.object({
 
 const Login = () => {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('session') === 'expired') {
+      toast.add({
+        type: 'error',
+        description: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+        timeout: 4000,
+      });
+      params.delete('session');
+    }
+    if (params.get('forbidden') === '1') {
+      toast.add({
+        type: 'error',
+        description: 'Tài khoản chưa được cấp quyền truy cập màn hình nào.',
+        timeout: 4000,
+      });
+      params.delete('forbidden');
+    }
+    const query = params.toString();
+    window.history.replaceState(null, '', query ? `/login?${query}` : '/login');
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
@@ -35,6 +60,10 @@ const Login = () => {
     startTransition(async () => {
       const res = await loginAction(data);
       if (!res.success) {
+        const emailError = res.errors?.email?.[0];
+        const passwordError = res.errors?.password?.[0];
+        if (emailError) form.setError('email', { type: 'server', message: emailError });
+        if (passwordError) form.setError('password', { type: 'server', message: passwordError });
         toast.add({
           type: 'error',
           description: res.error || 'Lỗi khi đăng nhập',
@@ -42,13 +71,42 @@ const Login = () => {
         });
         return;
       }
+      const user = res.data?.user;
+      if (!user) {
+        toast.add({
+          type: 'error',
+          description: 'Máy chủ không trả về thông tin nhân viên.',
+          timeout: 4000,
+        });
+        return;
+      }
+
+      const requestedPath = new URLSearchParams(window.location.search).get('next');
+      let destination: string | null = null;
+      if (requestedPath?.startsWith('/') && !requestedPath.startsWith('//')) {
+        const url = new URL(requestedPath, window.location.origin);
+        if (url.origin === window.location.origin && canAccessPath(user, url.pathname)) {
+          destination = `${url.pathname}${url.search}`;
+        }
+      }
+      destination ??= firstAuthorizedPath(user);
+      if (!destination) {
+        toast.add({
+          type: 'error',
+          description: 'Tài khoản chưa được cấp quyền truy cập màn hình nào.',
+          timeout: 4000,
+        });
+        return;
+      }
+
       toast.add({
         type: 'success',
         description: 'Đăng nhập thành công!',
         timeout: 2000,
       });
 
-      window.location.href = '/';
+      router.replace(destination);
+      router.refresh();
     });
   };
 
@@ -138,7 +196,7 @@ const Login = () => {
               name="password"
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Password</FieldLabel>
+                  <FieldLabel>Mật khẩu</FieldLabel>
                   <Input
                     aria-invalid={fieldState.invalid}
                     className="w-full"
@@ -155,12 +213,6 @@ const Login = () => {
               {isPending ? <Spinner data-icon="inline-start" /> : ''}
             </Button>
           </form>
-          <p className="mt-5 text-center text-sm">
-            Bạn chưa có tài khoản?
-            <Link className="ml-1 text-muted-foreground underline" href="/register">
-              Register
-            </Link>
-          </p>
         </div>
       </div>
     </div>

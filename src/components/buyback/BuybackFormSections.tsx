@@ -20,7 +20,7 @@ export function DevicePhotoSection({
       <SectionTitle
         number="03"
         title="Ảnh tình trạng máy"
-        subtitle="Tối đa 10 ảnh · ảnh giúp lưu lại hiện trạng lúc tiếp nhận"
+        subtitle="Tối đa 6 ảnh · ảnh giúp lưu lại hiện trạng lúc tiếp nhận"
       />
       <input
         ref={fileInput}
@@ -94,13 +94,13 @@ export function CustomerInfoSection({
           <Field label="Chi nhánh" value={branch} onChange={onBranchChange} />
         </div>
         <Field
-          label="Tên khách hàng · bắt buộc"
+          label="Tên khách hàng · không bắt buộc"
           value={customer.name}
           onChange={(name) => onCustomerChange({ ...customer, name })}
           placeholder="Nguyễn Văn A"
         />
         <Field
-          label="Số điện thoại · bắt buộc"
+          label="Số điện thoại · không bắt buộc"
           value={customer.phone}
           onChange={(phone) => onCustomerChange({ ...customer, phone })}
           placeholder="09xx xxx xxx"

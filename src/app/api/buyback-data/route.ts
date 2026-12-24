@@ -1,11 +1,26 @@
 import { NextResponse } from 'next/server';
-import { getMeAction } from '@/actions/auth';
 import { saveBuybackRawData } from '@/lib/buyback-data-store';
 import { buildCatalog, type BuybackRawData } from '@/lib/buyback-catalog';
+import { getCurrentUser } from '@/lib/current-user';
+import { hasPermission } from '@/lib/auth-types';
 
 export const dynamic = 'force-dynamic';
 
 export async function PUT(request: Request) {
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json(
+      { message: 'Phiên đăng nhập đã hết hạn.', error: 'Phiên đăng nhập đã hết hạn.' },
+      { status: 401 }
+    );
+  }
+  if (!hasPermission(user, 'settings.manage')) {
+    return NextResponse.json(
+      { message: 'Bạn không có quyền cập nhật dữ liệu PKD.', error: 'Bạn không có quyền cập nhật dữ liệu PKD.' },
+      { status: 403 }
+    );
+  }
+
   let data: BuybackRawData;
   try {
     data = (await request.json()) as BuybackRawData;
