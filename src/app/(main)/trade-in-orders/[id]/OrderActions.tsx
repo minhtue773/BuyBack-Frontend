@@ -7,26 +7,21 @@ type OrderActionsProps = {
   id: number;
   status: string;
   supportedPrice: number | null;
-  internalNote: string | null;
   permissions: string[];
 };
 type ActionResponse = { message?: string; errors?: Record<string, string[]> };
 
-export function OrderActions({ id, status, supportedPrice, internalNote, permissions }: OrderActionsProps) {
+export function OrderActions({ id, status, supportedPrice, permissions }: OrderActionsProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [isSaving, setIsSaving] = useState(false);
-  const [note, setNote] = useState(internalNote ?? '');
   const [response, setResponse] = useState('accepted');
   const [responseNote, setResponseNote] = useState('');
   const [finalPrice, setFinalPrice] = useState('');
-  const [cancelReason, setCancelReason] = useState('');
   const [error, setError] = useState('');
-  const canUpdate = permissions.includes('trade_in.update');
   const canQuote = permissions.includes('trade_in.quote_customer');
   const canRespond = permissions.includes('trade_in.update_customer_response');
   const canComplete = permissions.includes('trade_in.complete');
-  const canCancel = permissions.includes('trade_in.cancel');
 
   async function send(path: string, method: 'PATCH' | 'POST' | 'PUT', body?: Record<string, unknown>) {
     setError('');
@@ -61,11 +56,6 @@ export function OrderActions({ id, status, supportedPrice, internalNote, permiss
     void send(`/api/trade-in-orders/${id}/customer-response`, 'PUT', { response, note: responseNote || null });
   }
 
-  function handleNote(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    void send(`/api/trade-in-orders/${id}`, 'PATCH', { internal_note: note });
-  }
-
   function handleComplete(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const price = Number(finalPrice);
@@ -77,32 +67,25 @@ export function OrderActions({ id, status, supportedPrice, internalNote, permiss
     void send(`/api/trade-in-orders/${id}/complete`, 'POST', { final_price: price });
   }
 
-  function handleCancel() {
-    if (!cancelReason.trim()) {
-      setError('Nhập lý do hủy đơn trước khi tiếp tục.');
-      return;
-    }
-    if (!window.confirm('Bạn xác nhận hủy đơn này? Thao tác sẽ được ghi vào lịch sử.')) return;
-    void send(`/api/trade-in-orders/${id}/cancel`, 'POST', { reason: cancelReason.trim() });
-  }
-
-  const hasActions = canUpdate || canQuote || canRespond || canComplete || canCancel;
+  const hasActions = (canQuote && supportedPrice !== null && ['price_supported', 'waiting_customer'].includes(status))
+    || (canRespond && status === 'waiting_customer')
+    || (canComplete && status === 'customer_accepted');
   if (!hasActions) return null;
 
-  return <section className="rounded-xl border bg-card p-5">
-    <h2 className="font-semibold">Cập nhật tiến trình</h2>
-    <p className="mt-1 text-sm text-muted-foreground">Các thay đổi được kiểm tra lại theo quyền và trạng thái đơn ở backend.</p>
-    {error && <p role="alert" className="mt-4 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
-    <div className="mt-4 grid gap-5 lg:grid-cols-2">
-      {canQuote && supportedPrice !== null && ['price_supported', 'waiting_customer'].includes(status) && <div className="rounded-lg border p-4"><h3 className="text-sm font-semibold">Báo giá khách hàng</h3><p className="mt-1 text-sm text-muted-foreground">Ghi nhận thời điểm báo giá và chuyển đơn sang chờ phản hồi.</p><button type="button" disabled={isSaving || isPending} onClick={handleQuote} className="mt-3 inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Đã báo giá khách'}</button></div>}
+  return <section className="rounded-xl border bg-card p-4 sm:p-5">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 className="font-semibold">Cập nhật tiến trình</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">Chọn thao tác cho trạng thái hiện tại</p>
+      </div>
+    </div>
+    {error && <p role="alert" className="mt-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
+    <div className="mt-3 grid gap-3 lg:grid-cols-2">
+      {canQuote && supportedPrice !== null && ['price_supported', 'waiting_customer'].includes(status) && <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-3 sm:p-4"><div><h3 className="text-sm font-semibold">Báo giá khách hàng</h3><p className="mt-0.5 text-xs text-muted-foreground">Chuyển phiếu sang chờ phản hồi</p></div><button type="button" disabled={isSaving || isPending} onClick={handleQuote} className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Đã báo giá khách'}</button></div>}
 
-      {canRespond && status === 'waiting_customer' && <form onSubmit={handleResponse} className="space-y-3 rounded-lg border p-4"><h3 className="text-sm font-semibold">Cập nhật phản hồi khách</h3><label className="block space-y-1 text-sm"><span>Kết quả</span><select value={response} onChange={(event) => setResponse(event.target.value)} className="h-10 w-full rounded-md border bg-background px-3"><option value="accepted">Đồng ý</option><option value="rejected">Từ chối</option><option value="negotiating">Đang thương lượng</option><option value="no_response">Chưa phản hồi</option></select></label><label className="block space-y-1 text-sm"><span>Ghi chú trao đổi (nếu có)</span><textarea value={responseNote} onChange={(event) => setResponseNote(event.target.value)} maxLength={1000} rows={3} className="w-full rounded-md border bg-background p-3" /></label><button disabled={isSaving || isPending} className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Lưu phản hồi'}</button></form>}
+      {canRespond && status === 'waiting_customer' && <form onSubmit={handleResponse} className="space-y-3 rounded-lg border bg-muted/20 p-3 sm:p-4"><div><h3 className="text-sm font-semibold">Phản hồi khách hàng</h3><p className="mt-0.5 text-xs text-muted-foreground">Ghi nhận kết quả trao đổi</p></div><div className="grid gap-3 sm:grid-cols-2"><label className="block space-y-1.5 text-sm"><span className="font-medium">Kết quả</span><select value={response} onChange={(event) => setResponse(event.target.value)} className="h-10 w-full rounded-md border bg-background px-3"><option value="accepted">Đồng ý</option><option value="rejected">Từ chối</option><option value="negotiating">Đang thương lượng</option><option value="no_response">Chưa phản hồi</option></select></label><label className="block space-y-1.5 text-sm"><span className="font-medium">Nội dung <span className="font-normal text-muted-foreground">(không bắt buộc)</span></span><textarea value={responseNote} onChange={(event) => setResponseNote(event.target.value)} maxLength={1000} rows={2} className="min-h-10 w-full resize-y rounded-md border bg-background p-2.5" /></label></div><button disabled={isSaving || isPending} className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Lưu phản hồi'}</button></form>}
 
-      {canUpdate && <form onSubmit={handleNote} className="space-y-3 rounded-lg border p-4"><h3 className="text-sm font-semibold">Ghi chú nội bộ</h3><label className="block space-y-1 text-sm"><span>Trao đổi dành cho nhân viên</span><textarea value={note} onChange={(event) => setNote(event.target.value)} maxLength={10000} rows={3} className="w-full rounded-md border bg-background p-3" /></label><button disabled={isSaving || isPending} className="inline-flex min-h-10 items-center rounded-md border px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Lưu ghi chú'}</button></form>}
-
-      {canComplete && status === 'customer_accepted' && <form onSubmit={handleComplete} className="space-y-3 rounded-lg border border-emerald-200 p-4"><h3 className="text-sm font-semibold">Hoàn tất đơn</h3><label className="block space-y-1 text-sm"><span>Giá cuối (₫)</span><input required min="1" step="1" type="number" inputMode="numeric" value={finalPrice} onChange={(event) => setFinalPrice(event.target.value)} className="h-10 w-full rounded-md border bg-background px-3" /></label><button disabled={isSaving || isPending} className="inline-flex min-h-10 items-center rounded-md bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Hoàn tất đơn'}</button></form>}
-
-      {canCancel && !['completed', 'cancelled'].includes(status) && <div className="space-y-3 rounded-lg border border-destructive/20 p-4"><h3 className="text-sm font-semibold">Hủy đơn</h3><label className="block space-y-1 text-sm"><span>Lý do hủy (bắt buộc)</span><textarea value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} maxLength={1000} rows={2} className="w-full rounded-md border bg-background p-3" /></label><button type="button" disabled={isSaving || isPending} onClick={handleCancel} className="inline-flex min-h-10 items-center rounded-md border border-destructive/40 px-4 text-sm font-medium text-destructive hover:bg-destructive/5 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Hủy đơn…'}</button></div>}
+      {canComplete && status === 'customer_accepted' && <form onSubmit={handleComplete} className="space-y-3 rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 sm:p-4"><div><h3 className="text-sm font-semibold">Hoàn tất đơn</h3><p className="mt-0.5 text-xs text-muted-foreground">Nhập giá thu mua cuối cùng bằng VND</p></div><label className="block space-y-1.5 text-sm"><span className="font-medium">Giá thu cuối cùng</span><div className="relative"><input required type="text" inputMode="numeric" autoComplete="off" maxLength={16} value={finalPrice ? new Intl.NumberFormat('vi-VN').format(Number(finalPrice)) : ''} onChange={(event) => setFinalPrice(event.target.value.replace(/\D/g, '').slice(0, 16))} aria-describedby="final-price-hint" placeholder="Ví dụ: 12.500.000" className="h-12 w-full rounded-md border bg-background py-2 pl-3 pr-12 text-right text-lg font-semibold tabular-nums placeholder:text-sm placeholder:font-normal placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" /><span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-medium text-muted-foreground">₫</span></div><span id="final-price-hint" className="block text-xs text-muted-foreground">Số tiền sẽ được tự động thêm dấu phân cách hàng nghìn.</span></label><button disabled={isSaving || isPending} className="inline-flex min-h-10 items-center rounded-md bg-emerald-700 px-4 text-sm font-medium text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50">{isSaving ? 'Đang lưu…' : 'Hoàn tất đơn'}</button></form>}
     </div>
   </section>;
 }

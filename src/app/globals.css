@@ -134,3 +134,149 @@
     @apply font-sans;
   }
 }
+
+.receipt-print-document {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-print-document,
+  .receipt-print-document * {
+    visibility: visible !important;
+  }
+
+  .receipt-print-document {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    color: #111 !important;
+    background: #fff !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .receipt-print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20mm;
+    border-bottom: 1.5pt solid #111;
+    padding-bottom: 5mm;
+  }
+
+  .receipt-print-header h1 {
+    margin: 0;
+    font-size: 22pt;
+    font-weight: 700;
+  }
+
+  .receipt-print-header p {
+    margin: 1mm 0 0;
+  }
+
+  .receipt-print-header img {
+    width: 42mm;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .receipt-print-code {
+    color: #555;
+    font-size: 9pt;
+  }
+
+  .receipt-print-meta,
+  .receipt-print-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2mm 5mm;
+    align-items: baseline;
+    border-bottom: 0.5pt dotted #777;
+    padding: 2.5mm 1mm;
+  }
+
+  .receipt-print-meta p {
+    margin: 0;
+  }
+
+  .receipt-print-row strong:first-child {
+    grid-column: 1;
+  }
+
+  .receipt-print-row span:last-child {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .receipt-print-deduction span:first-child {
+    grid-column: 1;
+  }
+
+  .receipt-print-estimate,
+  .receipt-print-final {
+    display: flex;
+    justify-content: space-between;
+    gap: 5mm;
+    border-top: 1.5pt solid #111;
+    padding: 3mm 1mm;
+    font-size: 13pt;
+  }
+
+  .receipt-print-note {
+    min-height: 28mm;
+    padding: 2mm 1mm;
+  }
+
+  .receipt-print-note p {
+    margin: 1mm 0;
+  }
+
+  .receipt-print-final {
+    min-height: 12mm;
+    align-items: baseline;
+    border-top: 0;
+    border-bottom: 0.5pt dotted #777;
+  }
+
+  .receipt-print-signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+    min-height: 48mm;
+    padding-top: 4mm;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .receipt-print-signatures strong,
+  .receipt-print-signatures em,
+  .receipt-print-signatures span {
+    display: block;
+  }
+
+  .receipt-print-signatures em {
+    margin-top: 1mm;
+    font-size: 9pt;
+  }
+
+  .receipt-print-signatures span {
+    margin-top: 28mm;
+  }
+
+  .receipt-print-thanks {
+    margin-top: 3mm;
+    text-align: center;
+    font-style: italic;
+  }
+}

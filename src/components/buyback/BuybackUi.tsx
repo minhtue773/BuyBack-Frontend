@@ -7,4 +7,4 @@ export {
 export { Field, PriceRow, ReceiptRow, SectionTitle, SelectField } from './BuybackCommon';
 export { CustomerInfoSection, DevicePhotoSection } from './BuybackFormSections';
 export type { BuybackCustomer } from './BuybackFormSections';
-export { BuybackEstimate, ReceiptPreviewDialog } from './BuybackReceipt';
+export { BuybackEstimate } from './BuybackReceipt';

@@ -12,7 +12,6 @@ import {
   ModelSelectionSection,
   BuybackSeedNotice,
   Field,
-  ReceiptPreviewDialog,
   SectionTitle,
 } from '@/components/buyback/BuybackUi';
 import { type BuybackModel } from '@/lib/buyback-catalog';
@@ -50,7 +49,6 @@ export default function BuybackForm({
   const [photos, setPhotos] = useState<string[]>([]);
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
   const [customer, setCustomer] = useState({ name: '', phone: '', imei: '', note: '' });
-  const [preview, setPreview] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -419,7 +417,10 @@ export default function BuybackForm({
             deductions={deductions}
             finalPrice={finalPrice}
             hasModel={!!model && startingPrice > 0}
-            onPreview={() => setPreview(true)}
+            copied={copied}
+            sending={sending}
+            onCopy={() => void copyReceipt()}
+            onConfirm={() => void createOrder()}
           />
           <p className="flex gap-2 px-1 text-xs leading-relaxed text-slate-500">
           <ShieldCheck className="shrink-0" size={15} />
@@ -439,48 +440,6 @@ export default function BuybackForm({
         </div>
       )}
 
-      <ReceiptPreviewDialog
-        open={preview}
-        copied={copied}
-        sending={sending}
-        employee={employee}
-        branch={branch}
-        customer={customer}
-        modelName={model?.name}
-        storage={storage}
-        color={color}
-        sourceLabel={selectedSourceLabel}
-        priceLabel={priceLabel}
-        deviceStatus={deviceStatus}
-        battery={battery}
-        startingPrice={startingPrice}
-        rate={rate}
-        rateAmount={rateAmount}
-        deductions={deductions}
-        finalPrice={finalPrice}
-        photos={photos}
-        onClose={() => setPreview(false)}
-        onCopy={() => void copyReceipt()}
-        onPrint={() => window.print()}
-        onConfirm={() => void createOrder()}
-      />
-      <style jsx global>{`
-        @media print {
-          body * {
-            visibility: hidden !important;
-          }
-          [role='dialog'],
-          [role='dialog'] * {
-            visibility: visible !important;
-          }
-          [role='dialog'] {
-            position: absolute !important;
-            inset: 0 !important;
-            background: white !important;
-            padding: 0 !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }
